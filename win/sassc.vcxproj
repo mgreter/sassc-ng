@@ -94,6 +94,7 @@
   </PropertyGroup>
   <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <WholeProgramOptimization>false</WholeProgramOptimization>
+    <EnableASAN>true</EnableASAN>
   </PropertyGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{E4030474-AFC9-4CC6-BEB6-D846F631502B}</ProjectGuid>
@@ -173,7 +174,7 @@
   <ItemDefinitionGroup Condition="$(Configuration.StartsWith('Release'))">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
-      <StringPooling>false</StringPooling>
+      <StringPooling>true</StringPooling>
       <Optimization>MaxSpeed</Optimization>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <OmitFramePointers>true</OmitFramePointers>
@@ -202,12 +203,18 @@
       <LinkTimeCodeGeneration>PGInstrument</LinkTimeCodeGeneration>
       <LinkTimeCodeGeneration>PGOptimization</LinkTimeCodeGeneration>
       <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <AdditionalOptions Condition="'$(Configuration)|$(Platform)'=='Release Training|Win32'">/GENPROFILE %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions Condition="'$(Configuration)|$(Platform)'=='Release Training|x64'">/GENPROFILE %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions Condition="'$(Configuration)|$(Platform)'=='Release Optimize|Win32'">/USEPROFILE %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions Condition="'$(Configuration)|$(Platform)'=='Release Optimize|x64'">/USEPROFILE %(AdditionalOptions)</AdditionalOptions>
     </Link>
   </ItemDefinitionGroup>
   <Import Project="$(LIBSASS_DIR)\win\libsass.targets" />
   <ItemGroup>
     <ClCompile Include="..\..\src\css_every.cpp" />
     <ClCompile Include="..\..\src\css_invisible.cpp" />
+    <ClCompile Include="..\..\src\expression.cpp" />
+    <ClCompile Include="..\..\src\expr_to_calc.cpp" />
     <ClCompile Include="..\..\src\sel_any.cpp" />
     <ClCompile Include="..\..\src\sel_bogus.cpp" />
     <ClCompile Include="..\..\src\calculation.cpp" />
@@ -218,6 +225,7 @@
   <ItemGroup>
     <ClInclude Include="..\..\src\css_every.hpp" />
     <ClInclude Include="..\..\src\css_invisible.hpp" />
+    <ClInclude Include="..\..\src\expr_to_calc.hpp" />
     <ClInclude Include="..\..\src\sel_any.hpp" />
     <ClInclude Include="..\..\src\sel_bogus.hpp" />
     <ClInclude Include="..\..\src\calculation.hpp" />
