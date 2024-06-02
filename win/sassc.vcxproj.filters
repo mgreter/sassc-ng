@@ -56,6 +56,9 @@
     <Filter Include="Visitors Sources">
       <UniqueIdentifier>{d5a568ac-5005-4d84-9b64-55bb06492b0a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Testing">
+      <UniqueIdentifier>{db41b9a0-8bc2-4e91-8395-4cea0e822edf}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\sassc.c">
@@ -101,6 +104,18 @@
       <Filter>Visitors Sources</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\expr_to_calc.cpp">
+      <Filter>Visitors Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\eval_extend.cpp">
+      <Filter>Testing</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\eval_css.cpp">
+      <Filter>Testing</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\eval_modules.cpp">
+      <Filter>Testing</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\css_imported.cpp">
       <Filter>Visitors Sources</Filter>
     </ClCompile>
   </ItemGroup>
@@ -202,6 +217,9 @@
       <Filter>AST Sources</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\expr_to_calc.hpp">
+      <Filter>Visitors Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\css_imported.hpp">
       <Filter>Visitors Headers</Filter>
     </ClInclude>
   </ItemGroup>

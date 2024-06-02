@@ -41,13 +41,14 @@ static int AvoidMessageBoxHook(int ReportType, char* Message, int* Return) {
 #include <wincon.h>
 
 // Normalize input arguments to utf8 encoding
-int get_argv_utf8(int* argc_ptr, char*** argv_ptr)
+static int get_argv_utf8(int* argc_ptr, char*** argv_ptr)
 {
   int argc;
   char** argv;
   wchar_t** argv_utf16 = CommandLineToArgvW(GetCommandLineW(), &argc);
   int i;
-  int offset = (argc + 1) * sizeof(char*);
+  int offset = argc + 1;
+  offset *= sizeof(char*);
   int size = offset;
   for (i = 0; i < argc; i++)
     size += WideCharToMultiByte(CP_UTF8, 0, argv_utf16[i], -1, 0, 0, 0, 0);
@@ -76,7 +77,7 @@ int get_argv_utf8(int* argc_ptr, char*** argv_ptr)
 #endif
 
 // Additional command to print all linked versions
-void getopt_version_cmd(struct SassGetOpt* getopt, union SassOptionValue value)
+static void getopt_version_cmd(struct SassGetOpt* getopt, union SassOptionValue value)
 {
   printf("sassc: %s\n", SASSC_VERSION);
   printf("libsass: %s\n", libsass_version());
@@ -85,7 +86,7 @@ void getopt_version_cmd(struct SassGetOpt* getopt, union SassOptionValue value)
 }
 
 // Additional command to print help page to screen
-void getopt_help_cmd(struct SassGetOpt* getopt, union SassOptionValue value)
+static void getopt_help_cmd(struct SassGetOpt* getopt, union SassOptionValue value)
 {
   char* usage = sass_getopt_get_help(getopt);
   fprintf(stderr, "Usage: sassc [options] INPUT_FILE [OUTPUT_FILE]\n");
