@@ -197,7 +197,6 @@
     <ClCompile Include="..\..\src\css_imported.cpp" />
     <ClCompile Include="..\..\src\css_invisible.cpp" />
     <ClCompile Include="..\..\src\eval_css.cpp" />
-    <ClCompile Include="..\..\src\eval_extend.cpp" />
     <ClCompile Include="..\..\src\eval_modules.cpp" />
     <ClCompile Include="..\..\src\expression.cpp" />
     <ClCompile Include="..\..\src\expr_to_calc.cpp" />

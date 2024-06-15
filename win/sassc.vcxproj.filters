@@ -56,9 +56,6 @@
     <Filter Include="Visitors Sources">
       <UniqueIdentifier>{d5a568ac-5005-4d84-9b64-55bb06492b0a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Testing">
-      <UniqueIdentifier>{db41b9a0-8bc2-4e91-8395-4cea0e822edf}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\sassc.c">
@@ -106,16 +103,13 @@
     <ClCompile Include="..\..\src\expr_to_calc.cpp">
       <Filter>Visitors Sources</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\eval_extend.cpp">
-      <Filter>Testing</Filter>
+    <ClCompile Include="..\..\src\css_imported.cpp">
+      <Filter>Visitors Sources</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\eval_css.cpp">
-      <Filter>Testing</Filter>
+      <Filter>Visitors Sources</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\eval_modules.cpp">
-      <Filter>Testing</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\css_imported.cpp">
       <Filter>Visitors Sources</Filter>
     </ClCompile>
   </ItemGroup>
@@ -213,14 +207,17 @@
     <ClInclude Include="..\..\src\sel_useless.hpp">
       <Filter>Visitors Headers</Filter>
     </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\ast_values.hpp">
-      <Filter>AST Sources</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\src\expr_to_calc.hpp">
       <Filter>Visitors Headers</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\css_imported.hpp">
       <Filter>Visitors Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\ast_values.hpp">
+      <Filter>AST Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\ast.hpp">
+      <Filter>Sassc Program</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -288,9 +285,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\ast.hpp">
-      <Filter>AST Headers</Filter>
-    </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\ast_css.hpp">
       <Filter>AST Headers</Filter>
     </ClInclude>
@@ -619,9 +613,6 @@
       <Filter>LibSass Headers</Filter>
     </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\stylesheet.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\preloader.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\units.hpp">
