@@ -56,13 +56,31 @@
     <Filter Include="Visitors Sources">
       <UniqueIdentifier>{d5a568ac-5005-4d84-9b64-55bb06492b0a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Vendor Sources">
+      <UniqueIdentifier>{24607b33-506a-493d-991e-33347a75538b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Vendor Headers">
+      <UniqueIdentifier>{a25c69af-aad3-40ce-a887-17fb9479d386}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Unicode Headers">
+      <UniqueIdentifier>{87c03bd4-43f4-4872-b46d-0c4e64ec66d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Tessil Headers">
+      <UniqueIdentifier>{d0ca8096-1b27-491b-9cc7-7f386f8d8ee5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Base Headers">
+      <UniqueIdentifier>{8ac62606-2939-4db2-bf24-96afe9a47a5b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Base Sources">
+      <UniqueIdentifier>{fc65ca3f-40b6-490f-bfda-178fbc94f3d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Configuration">
+      <UniqueIdentifier>{1b913466-5d21-4113-9ac6-b9cfc7568a13}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\sassc.c">
       <Filter>Sassc Program</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\calculation.cpp">
-      <Filter>LibSass Sources</Filter>
     </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\cssize.cpp">
       <Filter>Visitors Sources</Filter>
@@ -79,38 +97,86 @@
     <ClCompile Include="$(LIBSASS_SRC_DIR)\output.cpp">
       <Filter>Visitors Sources</Filter>
     </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\remove_placeholders.cpp">
+      <Filter>Visitors Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\cencode.cpp">
+      <Filter>Vendor Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\json.cpp">
+      <Filter>Vendor Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\shared_ptr.cpp">
+      <Filter>Base Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\memory_allocator.cpp">
+      <Filter>Base Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\file.cpp">
+      <Filter>Base Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\character.cpp">
+      <Filter>Base Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\constants.cpp">
+      <Filter>Base Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\string_utils.cpp">
+      <Filter>Base Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\terminal.cpp">
+      <Filter>Base Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\unicode.cpp">
+      <Filter>Base Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\color_maps.cpp">
+      <Filter>Base Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\strings.cpp">
+      <Filter>Base Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="$(LIBSASS_SRC_DIR)\offset.cpp">
+      <Filter>Sassc Program</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\css_every.cpp">
+      <Filter>Sassc Program</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\eval_css.cpp">
+      <Filter>Sassc Program</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\eval_modules.cpp">
+      <Filter>Sassc Program</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\expression.cpp">
+      <Filter>Sassc Program</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\calculation.cpp">
+      <Filter>Sassc Program</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\sel_useless.cpp">
+      <Filter>Visitors Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\sel_invisible.cpp">
+      <Filter>Visitors Sources</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\sel_bogus.cpp">
       <Filter>Visitors Sources</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\sel_any.cpp">
       <Filter>Visitors Sources</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\sel_invisible.cpp">
-      <Filter>Visitors Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\css_every.cpp">
+    <ClCompile Include="..\..\src\css_imported.cpp">
       <Filter>Visitors Sources</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\css_invisible.cpp">
       <Filter>Visitors Sources</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\sel_useless.cpp">
-      <Filter>Visitors Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\expression.cpp">
-      <Filter>Visitors Sources</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\expr_to_calc.cpp">
       <Filter>Visitors Sources</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\css_imported.cpp">
-      <Filter>Visitors Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\eval_css.cpp">
-      <Filter>Visitors Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\eval_modules.cpp">
-      <Filter>Visitors Sources</Filter>
+    <ClCompile Include="..\..\src\source_offset.cpp">
+      <Filter>LibSass Sources</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -156,9 +222,6 @@
     <ClInclude Include="$(LIBSASS_INCLUDES_DIR)\sass\version.h">
       <Filter>API Includes</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\calculation.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\visitor_css.hpp">
       <Filter>Visitors Headers</Filter>
     </ClInclude>
@@ -189,35 +252,158 @@
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\cssize.hpp">
       <Filter>Visitors Headers</Filter>
     </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\ast_values.hpp">
+      <Filter>AST Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\ast.hpp">
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\remove_placeholders.hpp">
+      <Filter>Visitors Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\b64\cencode.hpp">
+      <Filter>Vendor Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\json.hpp">
+      <Filter>Vendor Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\b64\encode.hpp">
+      <Filter>Vendor Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\charcode.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\character.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\hashing.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\file.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\MurmurHash2.hpp">
+      <Filter>Vendor Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\shared_ptr.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\string_utils.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\memory_allocator.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\unicode.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\terminal.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\permutate.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\ordered_map.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\color_maps.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\memory.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\memory_pool.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\memory_config.hpp">
+      <Filter>Configuration</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\constants.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\randomize.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\strings.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\settings.hpp">
+      <Filter>Configuration</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\debugger.hpp">
+      <Filter>Configuration</Filter>
+    </ClInclude>
+    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\dart_helpers.hpp">
+      <Filter>Base Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\css_every.hpp">
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\calculation.hpp">
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\tessil\bhopscotch_map.h">
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\tessil\bhopscotch_set.h">
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\utf8\checked.h">
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\utf8\core.h">
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\utf8\cpp11.h">
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\utf8\unchecked.h">
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\sel_invisible.hpp">
+      <Filter>Visitors Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\sel_useless.hpp">
+      <Filter>Visitors Headers</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\src\sel_bogus.hpp">
       <Filter>Visitors Headers</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\sel_any.hpp">
       <Filter>Visitors Headers</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\sel_invisible.hpp">
-      <Filter>Visitors Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\src\css_every.hpp">
+    <ClInclude Include="..\..\src\css_imported.hpp">
       <Filter>Visitors Headers</Filter>
     </ClInclude>
     <ClInclude Include="..\..\src\css_invisible.hpp">
       <Filter>Visitors Headers</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\sel_useless.hpp">
-      <Filter>Visitors Headers</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\src\expr_to_calc.hpp">
-      <Filter>Visitors Headers</Filter>
+      <Filter>Visitors Sources</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\css_imported.hpp">
-      <Filter>Visitors Headers</Filter>
+    <ClInclude Include="..\..\src\tessil\hopscotch_growth_policy.h">
+      <Filter>Tessil Headers</Filter>
     </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\ast_values.hpp">
-      <Filter>AST Headers</Filter>
+    <ClInclude Include="..\..\src\tessil\hopscotch_hash.h">
+      <Filter>Tessil Headers</Filter>
     </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\ast.hpp">
-      <Filter>Sassc Program</Filter>
+    <ClInclude Include="..\..\src\tessil\hopscotch_map.h">
+      <Filter>Tessil Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\tessil\hopscotch_set.h">
+      <Filter>Tessil Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\tessil\ordered_set.h">
+      <Filter>Tessil Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\tessil\ordered_hash.h">
+      <Filter>Tessil Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\tessil\ordered_map.h">
+      <Filter>Tessil Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\source_offset.hpp">
+      <Filter>LibSass Headers</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -498,24 +684,6 @@
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\base64vlq.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\character.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\charcode.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\color_maps.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\constants.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\dart_helpers.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\debugger.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\emitter.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
@@ -525,31 +693,7 @@
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\exceptions.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\settings.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\memory.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\memory_config.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\memory_allocator.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\memory_pool.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\shared_ptr.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\MurmurHash2.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\extension.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\file.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\import.hpp">
@@ -558,28 +702,13 @@
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\compiler.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\strings.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\terminal.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\interpolation.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\logger.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\json.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\randomize.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\mapping.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\ordered_map.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\source.hpp">
@@ -588,16 +717,7 @@
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\sources.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\permutate.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\plugins.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\offset.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\remove_placeholders.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\scanner_string.hpp">
@@ -618,15 +738,6 @@
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\units.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\unicode.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\hashing.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\string_utils.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\callstack.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
@@ -639,48 +750,21 @@
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\environment_stack.hpp">
       <Filter>LibSass Headers</Filter>
     </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\b64\cencode.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="$(LIBSASS_HEADERS_DIR)\b64\encode.hpp">
-      <Filter>LibSass Headers</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\memory_allocator.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\modules.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\constants.cpp">
       <Filter>LibSass Sources</Filter>
     </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\compiler.cpp">
       <Filter>LibSass Sources</Filter>
     </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\color_maps.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\environment.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\file.cpp">
       <Filter>LibSass Sources</Filter>
     </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\import.cpp">
       <Filter>LibSass Sources</Filter>
     </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\string_utils.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\logger.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\strings.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\json.cpp">
       <Filter>LibSass Sources</Filter>
     </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\units.cpp">
@@ -692,9 +776,6 @@
     <ClCompile Include="$(LIBSASS_SRC_DIR)\source.cpp">
       <Filter>LibSass Sources</Filter>
     </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\offset.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\randomize.cpp">
       <Filter>LibSass Sources</Filter>
     </ClCompile>
@@ -704,25 +785,13 @@
     <ClCompile Include="$(LIBSASS_SRC_DIR)\stylesheet.cpp">
       <Filter>LibSass Sources</Filter>
     </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\preloader.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\interpolation.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\terminal.cpp">
       <Filter>LibSass Sources</Filter>
     </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\emitter.cpp">
       <Filter>LibSass Sources</Filter>
     </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\scanner_string.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\remove_placeholders.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\character.cpp">
       <Filter>LibSass Sources</Filter>
     </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\environment_stack.cpp">
@@ -738,15 +807,6 @@
       <Filter>LibSass Sources</Filter>
     </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\exceptions.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\shared_ptr.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\unicode.cpp">
-      <Filter>LibSass Sources</Filter>
-    </ClCompile>
-    <ClCompile Include="$(LIBSASS_SRC_DIR)\cencode.cpp">
       <Filter>LibSass Sources</Filter>
     </ClCompile>
   </ItemGroup>
