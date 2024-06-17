@@ -193,45 +193,7 @@
   </ItemDefinitionGroup>
   <Import Project="$(LIBSASS_DIR)\win\libsass.targets" />
   <ItemGroup>
-    <ClCompile Include="..\..\src\css_every.cpp" />
-    <ClCompile Include="..\..\src\css_imported.cpp" />
-    <ClCompile Include="..\..\src\css_invisible.cpp" />
-    <ClCompile Include="..\..\src\eval_css.cpp" />
-    <ClCompile Include="..\..\src\eval_modules.cpp" />
-    <ClCompile Include="..\..\src\expression.cpp" />
-    <ClCompile Include="..\..\src\expr_to_calc.cpp" />
-    <ClCompile Include="..\..\src\sel_any.cpp" />
-    <ClCompile Include="..\..\src\sel_bogus.cpp" />
-    <ClCompile Include="..\..\src\calculation.cpp" />
-    <ClCompile Include="..\..\src\sel_invisible.cpp" />
-    <ClCompile Include="..\..\src\sel_useless.cpp" />
-    <ClCompile Include="..\..\src\source_offset.cpp" />
     <ClCompile Include="..\sassc.c" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="..\..\src\css_every.hpp" />
-    <ClInclude Include="..\..\src\css_imported.hpp" />
-    <ClInclude Include="..\..\src\css_invisible.hpp" />
-    <ClInclude Include="..\..\src\expr_to_calc.hpp" />
-    <ClInclude Include="..\..\src\sel_any.hpp" />
-    <ClInclude Include="..\..\src\sel_bogus.hpp" />
-    <ClInclude Include="..\..\src\calculation.hpp" />
-    <ClInclude Include="..\..\src\sel_invisible.hpp" />
-    <ClInclude Include="..\..\src\sel_useless.hpp" />
-    <ClInclude Include="..\..\src\source_offset.hpp" />
-    <ClInclude Include="..\..\src\tessil\bhopscotch_map.h" />
-    <ClInclude Include="..\..\src\tessil\bhopscotch_set.h" />
-    <ClInclude Include="..\..\src\tessil\hopscotch_growth_policy.h" />
-    <ClInclude Include="..\..\src\tessil\hopscotch_hash.h" />
-    <ClInclude Include="..\..\src\tessil\hopscotch_map.h" />
-    <ClInclude Include="..\..\src\tessil\hopscotch_set.h" />
-    <ClInclude Include="..\..\src\tessil\ordered_hash.h" />
-    <ClInclude Include="..\..\src\tessil\ordered_map.h" />
-    <ClInclude Include="..\..\src\tessil\ordered_set.h" />
-    <ClInclude Include="..\..\src\utf8\checked.h" />
-    <ClInclude Include="..\..\src\utf8\core.h" />
-    <ClInclude Include="..\..\src\utf8\cpp11.h" />
-    <ClInclude Include="..\..\src\utf8\unchecked.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
