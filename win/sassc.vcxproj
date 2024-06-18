@@ -41,11 +41,11 @@
     </ProjectConfiguration>
     <ProjectConfiguration Include="Debug|arm">
       <Configuration>Debug</Configuration>
-      <Platform>arm</Platform>
+      <Platform>ARM</Platform>
     </ProjectConfiguration>
     <ProjectConfiguration Include="Debug|arm64">
       <Configuration>Debug</Configuration>
-      <Platform>arm64</Platform>
+      <Platform>ARM64</Platform>
     </ProjectConfiguration>
     <ProjectConfiguration Include="Debug without static runtime|Win32">
       <Configuration>Debug without static runtime</Configuration>
@@ -55,6 +55,14 @@
       <Configuration>Debug without static runtime</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug without static runtime|arm">
+      <Configuration>Debug without static runtime</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug without static runtime|arm64">
+      <Configuration>Debug without static runtime</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="Optimize|Win32">
       <Configuration>Optimize</Configuration>
       <Platform>Win32</Platform>
@@ -63,6 +71,14 @@
       <Configuration>Optimize</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
+    <ProjectConfiguration Include="Optimize|arm">
+      <Configuration>Optimize</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Optimize|arm64">
+      <Configuration>Optimize</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="Training|Win32">
       <Configuration>Training</Configuration>
       <Platform>Win32</Platform>
@@ -70,6 +86,14 @@
     <ProjectConfiguration Include="Training|x64">
       <Configuration>Training</Configuration>
       <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Training|arm">
+      <Configuration>Training</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Training|arm64">
+      <Configuration>Training</Configuration>
+      <Platform>ARM64</Platform>
     </ProjectConfiguration>
     <ProjectConfiguration Include="Release|Win32">
       <Configuration>Release</Configuration>
@@ -81,11 +105,11 @@
     </ProjectConfiguration>
     <ProjectConfiguration Include="Release|arm">
       <Configuration>Release</Configuration>
-      <Platform>arm</Platform>
+      <Platform>ARM</Platform>
     </ProjectConfiguration>
     <ProjectConfiguration Include="Release|arm64">
       <Configuration>Release</Configuration>
-      <Platform>arm64</Platform>
+      <Platform>ARM64</Platform>
     </ProjectConfiguration>
     <ProjectConfiguration Include="Release without static runtime|Win32">
       <Configuration>Release without static runtime</Configuration>
@@ -95,6 +119,14 @@
       <Configuration>Release without static runtime</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
+    <ProjectConfiguration Include="Release without static runtime|arm">
+      <Configuration>Release without static runtime</Configuration>
+      <Platform>ARM</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release without static runtime|arm64">
+      <Configuration>Release without static runtime</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)'!='Debug'" Label="Configuration">
@@ -103,7 +135,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
     <WholeProgramOptimization>false</WholeProgramOptimization>
-    <EnableASAN>true</EnableASAN>
+    <EnableASAN Condition="!$(Platform.startsWith('arm'))">true</EnableASAN>
   </PropertyGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{E4030474-AFC9-4CC6-BEB6-D846F631502B}</ProjectGuid>
@@ -138,7 +170,6 @@
   <ImportGroup Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
-  <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)'=='Debug'">
     <UseDebugLibraries>true</UseDebugLibraries>
   </PropertyGroup>
@@ -153,7 +184,7 @@
       <AdditionalIncludeDirectories>..;posix;$(LIBSASS_INCLUDES_DIR);$(LIBSASS_HEADERS_DIR);$(LIBSASS_INCLUDES_DIR)\sass;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions Condition="'$(Platform)'=='x86'">WIN32;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Platform)'=='x64'">WIN64;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <PreprocessorDefinitions Condition="'$(Platform)'=='arm'">ARM32;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Platform)'=='arm'">ARM;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Platform)'=='arm64'">ARM64;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <!-- we don't use fibers, so no need for optimization -->
       <EnableFiberSafeOptimizations>false</EnableFiberSafeOptimizations>
