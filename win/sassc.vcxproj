@@ -195,6 +195,7 @@
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
+      <StackReserveSize>2097152</StackReserveSize>
       <LinkTimeCodeGeneration Condition="'$(Configuration)'=='Training'">UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
       <LinkTimeCodeGeneration Condition="'$(Configuration)'=='Optimize'">PGOptimization</LinkTimeCodeGeneration>
       <LinkTimeCodeGeneration Condition="'$(Configuration)'=='Release'">UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
@@ -216,6 +217,7 @@
       <SDLCheck>true</SDLCheck>
       <!-- coostly? -->
       <Link>
+        <StackReserveSize>2097152</StackReserveSize>
         <OptimizeReferences>false</OptimizeReferences>
         <EnableCOMDATFolding>false</EnableCOMDATFolding>
       </Link>
