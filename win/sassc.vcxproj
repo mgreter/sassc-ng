@@ -179,7 +179,7 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
-      <ExceptionHandling>Async</ExceptionHandling>
+      <ExceptionHandling>Sync</ExceptionHandling>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <AdditionalIncludeDirectories>..;posix;$(LIBSASS_INCLUDES_DIR);$(LIBSASS_HEADERS_DIR);$(LIBSASS_INCLUDES_DIR)\sass;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions Condition="'$(Platform)'=='x86'">WIN32;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -217,7 +217,6 @@
       <SDLCheck>true</SDLCheck>
       <!-- coostly? -->
       <Link>
-        <StackReserveSize>2097152</StackReserveSize>
         <OptimizeReferences>false</OptimizeReferences>
         <EnableCOMDATFolding>false</EnableCOMDATFolding>
       </Link>
