@@ -45,6 +45,10 @@ Global
 		Release without static runtime|x64 = Release without static runtime|x64
 		Release|x86 = Release|x86
 		Release|x64 = Release|x64
+		Debug|arm = Debug|arm
+		Debug|arm64 = Debug|arm64
+		Release|arm = Release|arm
+		Release|arm64 = Release|arm64
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug without static runtime|x64.ActiveCfg = Debug without static runtime|x64
@@ -76,6 +80,17 @@ Global
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release|x64.Build.0 = Release|x64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release|x86.ActiveCfg = Release|Win32
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release|x86.Build.0 = Release|Win32
+
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug|x64.ActiveCfg = Debug|x64
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug|x64.Build.0 = Debug|x64
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug|arm.ActiveCfg = Debug|arm
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug|arm.Build.0 = Debug|arm
+
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release|arm64.ActiveCfg = Release|arm64
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release|arm64.Build.0 = Release|arm64
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release|arm.ActiveCfg = Release|arm
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release|arm.Build.0 = Release|arm
+
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
