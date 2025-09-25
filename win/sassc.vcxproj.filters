@@ -77,6 +77,12 @@
     <Filter Include="Configuration">
       <UniqueIdentifier>{1b913466-5d21-4113-9ac6-b9cfc7568a13}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Color Sources">
+      <UniqueIdentifier>{a0c2e3e2-68ae-4895-b9bf-cab51bcec0c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Color Headers">
+      <UniqueIdentifier>{477e1c41-d92c-496c-b6ac-c11125e69798}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\sassc.c">
@@ -180,6 +186,15 @@
     </ClCompile>
     <ClCompile Include="$(LIBSASS_SRC_DIR)\calc_names.cpp">
       <Filter>LibSass Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\ast_colors.cpp">
+      <Filter>AST Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\col_space.cpp">
+      <Filter>Color Sources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\col_channel.cpp">
+      <Filter>Color Sources</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -362,6 +377,18 @@
     </ClInclude>
     <ClInclude Include="$(LIBSASS_HEADERS_DIR)\calc_names.hpp">
       <Filter>LibSass Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\ast_colors.hpp">
+      <Filter>AST Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\shim\optional.hpp">
+      <Filter>Vendor Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\col_space.hpp">
+      <Filter>Color Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\col_channel.hpp">
+      <Filter>Color Headers</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

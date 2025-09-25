@@ -243,10 +243,19 @@
   </ItemDefinitionGroup>
   <Import Project="$(LIBSASS_DIR)\win\libsass.targets" />
   <ItemGroup>
+    <ClCompile Include="..\..\src\ast_colors.cpp" />
+    <ClCompile Include="..\..\src\col_channel.cpp" />
+    <ClCompile Include="..\..\src\col_space.cpp" />
     <ClCompile Include="..\sassc.c" />
   </ItemGroup>
   <ItemGroup>
     <None Include="cpp.hint" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\ast_colors.hpp" />
+    <ClInclude Include="..\..\src\col_channel.hpp" />
+    <ClInclude Include="..\..\src\col_space.hpp" />
+    <ClInclude Include="..\..\src\shim\optional.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
