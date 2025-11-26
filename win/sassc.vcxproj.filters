@@ -190,11 +190,14 @@
     <ClCompile Include="..\..\src\ast_colors.cpp">
       <Filter>AST Sources</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\col_space.cpp">
-      <Filter>Color Sources</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\col_channel.cpp">
-      <Filter>Color Sources</Filter>
+      <Filter>Sassc Program</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\col_spaces.cpp">
+      <Filter>Sassc Program</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\css_clone.cpp">
+      <Filter>Visitors Sources</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -384,11 +387,32 @@
     <ClInclude Include="..\..\src\shim\optional.hpp">
       <Filter>Vendor Headers</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\src\col_space.hpp">
-      <Filter>Color Headers</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\src\col_channel.hpp">
-      <Filter>Color Headers</Filter>
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\col_consts.hpp">
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\col_spaces.hpp">
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\comparators.hpp">
+      <Filter>Sassc Program</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\css_clone.hpp">
+      <Filter>Visitors Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\utf8\core.h">
+      <Filter>Unicode Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\utf8\cpp11.h">
+      <Filter>Unicode Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\utf8\unchecked.h">
+      <Filter>Unicode Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\utf8\checked.h">
+      <Filter>Unicode Headers</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -794,5 +818,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="cpp.hint" />
+    <None Include="sassc.ruleset" />
   </ItemGroup>
 </Project>

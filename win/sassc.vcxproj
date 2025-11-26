@@ -137,6 +137,42 @@
     <WholeProgramOptimization>false</WholeProgramOptimization>
     <EnableASAN Condition="!$(Platform.startsWith('arm'))">true</EnableASAN>
   </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release without static runtime|x64'">
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release without static runtime|Win32'">
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Optimize|Win32'">
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Optimize|x64'">
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug without static runtime|x64'">
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug without static runtime|Win32'">
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Training|x64'">
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Training|Win32'">
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{E4030474-AFC9-4CC6-BEB6-D846F631502B}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
@@ -175,6 +211,11 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'!='Debug'">
     <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <CodeAnalysisRuleSet>sassc.ruleset</CodeAnalysisRuleSet>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+    <EnableMicrosoftCodeAnalysis>true</EnableMicrosoftCodeAnalysis>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
@@ -220,6 +261,7 @@
         <OptimizeReferences>false</OptimizeReferences>
         <EnableCOMDATFolding>false</EnableCOMDATFolding>
       </Link>
+      <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdcpplatest</LanguageStandard>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)'!='Debug'">
@@ -234,6 +276,13 @@
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <BufferSecurityCheck>true</BufferSecurityCheck>
       <SDLCheck>true</SDLCheck>
+      <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Release|x64'">stdcpplatest</LanguageStandard>
+      <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Debug without static runtime|x64'">stdcpplatest</LanguageStandard>
+      <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Optimize|x64'">stdcpplatest</LanguageStandard>
+      <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Release without static runtime|x64'">stdcpplatest</LanguageStandard>
+      <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Training|x64'">stdcpplatest</LanguageStandard>
+      <SmallerTypeCheck Condition="'$(Configuration)|$(Platform)'=='Optimize|x64'">false</SmallerTypeCheck>
+      <EnableEnhancedInstructionSet Condition="'$(Configuration)|$(Platform)'=='Optimize|x64'">NotSet</EnableEnhancedInstructionSet>
       <!-- coostly? -->
     </ClCompile>
     <Link>
@@ -245,17 +294,26 @@
   <ItemGroup>
     <ClCompile Include="..\..\src\ast_colors.cpp" />
     <ClCompile Include="..\..\src\col_channel.cpp" />
-    <ClCompile Include="..\..\src\col_space.cpp" />
+    <ClCompile Include="..\..\src\col_spaces.cpp" />
+    <ClCompile Include="..\..\src\css_clone.cpp" />
     <ClCompile Include="..\sassc.c" />
   </ItemGroup>
   <ItemGroup>
     <None Include="cpp.hint" />
+    <None Include="sassc.ruleset" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\ast_colors.hpp" />
     <ClInclude Include="..\..\src\col_channel.hpp" />
-    <ClInclude Include="..\..\src\col_space.hpp" />
+    <ClInclude Include="..\..\src\col_consts.hpp" />
+    <ClInclude Include="..\..\src\col_spaces.hpp" />
+    <ClInclude Include="..\..\src\comparators.hpp" />
+    <ClInclude Include="..\..\src\css_clone.hpp" />
     <ClInclude Include="..\..\src\shim\optional.hpp" />
+    <ClInclude Include="..\..\src\utf8\checked.h" />
+    <ClInclude Include="..\..\src\utf8\core.h" />
+    <ClInclude Include="..\..\src\utf8\cpp11.h" />
+    <ClInclude Include="..\..\src\utf8\unchecked.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
