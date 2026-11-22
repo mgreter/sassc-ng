@@ -132,13 +132,13 @@ int main(int argc, char** argv)
   // Additional option parser target (just call me)
   sass_getopt_register_option(getopt, 'v', "version",
     "Display linked LibSass versions.",
-    false, NULL, false, NULL,
+    false, NULL, false, NULL, NULL,
     getopt_version_cmd);
 
   // Additional option parser target (just call me)
   sass_getopt_register_option(getopt, 'h', "help",
     "Show basic usage information.",
-    false, NULL, false, NULL,
+    false, NULL, false, NULL, NULL,
     getopt_help_cmd);
 
   // Now parse all passed arguments
