@@ -15,16 +15,16 @@ ifneq "$(COVERAGE)" "yes"
   LDFLAGS  += -O2
 endif
 ifeq "$(LIBSASS_GPO)" "generate"
-  CFLAGS   += -fprofile-generate
-  CXXFLAGS += -fprofile-generate
-  LDFLAGS  += -fprofile-generate -Wl,-fprofile-instr-generate
+  override CFLAGS   += -fprofile-generate
+  override CXXFLAGS += -fprofile-generate
+  override LDFLAGS  += -fprofile-generate
 endif
 ifeq "$(LIBSASS_GPO)" "use"
-  CFLAGS   += -fprofile-use
-  CXXFLAGS += -fprofile-use
-  LDFLAGS  += -fprofile-use -Wl,-fprofile-instr-use
+  override CFLAGS   += -fprofile-use
+  override CXXFLAGS += -fprofile-use
+  override LDFLAGS  += -fprofile-use
 endif
-LDFLAGS  += -Wl,-undefined,error
+override LDFLAGS  += -Wl,-undefined,error
 CAT      ?= $(if $(filter $(OS),Windows_NT),type,cat)
 
 # If you run this under windows cmd.com interpreter:
@@ -75,8 +75,8 @@ ifeq ($(SASSC_VERSION),)
 endif
 
 ifneq ($(SASSC_VERSION),)
-	CFLAGS   += -DSASSC_VERSION="\"$(SASSC_VERSION)\""
-	CXXFLAGS += -DSASSC_VERSION="\"$(SASSC_VERSION)\""
+	override CFLAGS   += -DSASSC_VERSION="\"$(SASSC_VERSION)\""
+	override CXXFLAGS += -DSASSC_VERSION="\"$(SASSC_VERSION)\""
 endif
 
 # enable mandatory flag
@@ -86,37 +86,37 @@ ifeq (Windows,$(TARGET))
 	endif
 	STATIC_LIBGCC    ?= 1
 	STATIC_LIBSTDCPP ?= 1
-	CXXFLAGS += -std=c++11
-	LDFLAGS  += -std=c++11
+	override CXXFLAGS += -std=c++11
+	override LDFLAGS  += -std=c++11
 else
 	STATIC_ALL       ?= 0
 	STATIC_LIBGCC    ?= 0
 	STATIC_LIBSTDCPP ?= 0
-	CXXFLAGS += -std=c++11
-	LDFLAGS  += -std=c++11
+	override CXXFLAGS += -std=c++11
+	override LDFLAGS  += -std=c++11
 endif
 
 ifneq ($(SASS_LIBSASS_PATH),)
-	CFLAGS   += -I $(SASS_LIBSASS_PATH)/include
-	CXXFLAGS += -I $(SASS_LIBSASS_PATH)/include
+	override CFLAGS   += -I $(SASS_LIBSASS_PATH)/include
+	override CXXFLAGS += -I $(SASS_LIBSASS_PATH)/include
 	# only needed to support old source tree
 	# we have moved the files to src folder
-	CFLAGS   += -I $(SASS_LIBSASS_PATH)
-	CXXFLAGS += -I $(SASS_LIBSASS_PATH)
+	override CFLAGS   += -I $(SASS_LIBSASS_PATH)
+	override CXXFLAGS += -I $(SASS_LIBSASS_PATH)
 else
 	# this is needed for mingw
-	CFLAGS   += -I include
-	CXXFLAGS += -I include
+	override CFLAGS   += -I include
+	override CXXFLAGS += -I include
 endif
 
 ifneq ($(EXTRA_CFLAGS),)
-	CFLAGS   += $(EXTRA_CFLAGS)
+	override CFLAGS   += $(EXTRA_CFLAGS)
 endif
 ifneq ($(EXTRA_CXXFLAGS),)
-	CXXFLAGS += $(EXTRA_CXXFLAGS)
+override CXXFLAGS += $(EXTRA_CXXFLAGS)
 endif
 ifneq ($(EXTRA_LDFLAGS),)
-	LDFLAGS  += $(EXTRA_LDFLAGS)
+	override LDFLAGS  += $(EXTRA_LDFLAGS)
 endif
 
 LDLIBS = -lm
@@ -129,25 +129,25 @@ endif
 # makes it a lot more portable
 # increases size by about 50KB
 ifeq ($(STATIC_ALL),1)
-	LDFLAGS += -static
+	override LDFLAGS += -static
 endif
 ifeq ($(STATIC_LIBGCC),1)
-	LDFLAGS += -static-libgcc
+	override LDFLAGS += -static-libgcc
 endif
 ifeq ($(STATIC_LIBSTDCPP),1)
-	LDFLAGS += -static-libstdc++
+	override LDFLAGS += -static-libstdc++
 endif
 
 ifeq ($(UNAME),Darwin)
-	CFLAGS += -stdlib=libc++
-	CXXFLAGS += -stdlib=libc++
-	LDFLAGS += -stdlib=libc++
+	override CFLAGS += -stdlib=libc++
+	override CXXFLAGS += -stdlib=libc++
+	override LDFLAGS += -stdlib=libc++
 endif
 
 ifneq (Windows,$(TARGET))
 	ifneq (FreeBSD,$(UNAME))
     ifneq (OpenBSD,$(UNAME))
-			LDFLAGS += -ldl
+			override LDFLAGS += -ldl
 			LDLIBS += -ldl
 		endif
 	endif
@@ -180,32 +180,47 @@ ifeq (Windows,$(TARGET))
 	RESOURCES = libsass.res
 	SASSC_EXE = bin/sassc.exe
 	ifeq (shared,$(BUILD))
-		CFLAGS     += -D ADD_EXPORTS
-		CXXFLAGS   += -D ADD_EXPORTS
+		override CFLAGS     += -D ADD_EXPORTS
+		override CXXFLAGS   += -D ADD_EXPORTS
 		LIB_SHARED  = $(SASS_LIBSASS_PATH)/lib/libsass.dll
 	endif
 else
 ifdef WASM
 	SASSC_EXE = bin/sassc.wasm
 else
-	CFLAGS   += -fPIC
-	CXXFLAGS += -fPIC
-	LDFLAGS  += -fPIC
+	override CFLAGS   += -fPIC
+	override CXXFLAGS += -fPIC
+	override LDFLAGS  += -fPIC
 endif
 endif
 
 OBJECTS = $(SOURCES:.c=.o)
+DEPFILES = $(OBJECTS:.o=.d)
 SPEC_PATH = $(SASS_SPEC_PATH)
 all: sassc
 
-%.o: %.c
-	$(CC) $(CFLAGS) -c -o $@ $<
+%.o: %.c .build-config
+	$(CC) $(CFLAGS) -MMD -MP -c -o $@ $<
 
 %.o: %.rc
 	$(WINDRES) -i $< -o $@
 
-%.o: %.cpp
-	$(CXX) $(CXXFLAGS) -c -o $@ $<
+%.o: %.cpp .build-config
+	$(CXX) $(CXXFLAGS) -MMD -MP -c -o $@ $<
+
+.build-config: FORCE
+	@printf '%s\n' \
+		'CC=$(CC)' 'CXX=$(CXX)' \
+		'CFLAGS=$(CFLAGS)' 'CXXFLAGS=$(CXXFLAGS)' \
+		'LDFLAGS=$(LDFLAGS)' 'BUILD=$(BUILD)' \
+		'SASS_LIBSASS_PATH=$(SASS_LIBSASS_PATH)' > $@.tmp
+	@if test -r $@ && cmp -s $@.tmp $@; then \
+		$(RM) $@.tmp; \
+	else \
+		mv $@.tmp $@; \
+	fi
+
+FORCE:
 
 sassc: $(SASSC_EXE)
 build: build-$(BUILD)
@@ -281,7 +296,7 @@ else
 endif
 
 clean:
-	rm -f $(OBJECTS) $(SASSC_EXE) \
+	rm -f $(OBJECTS) $(DEPFILES) .build-config $(SASSC_EXE) \
 	      bin/*.so bin/*.dll bin/*.dylib libsass.res
 ifdef SASS_LIBSASS_PATH
 	$(MAKE) -C $(SASS_LIBSASS_PATH) clean
@@ -290,4 +305,7 @@ endif
 .PHONY: test specs clean sassc \
         all build-static build-shared \
         libsass libsass-static libsass-shared
+.PHONY: FORCE
 .DELETE_ON_ERROR:
+
+-include $(DEPFILES)

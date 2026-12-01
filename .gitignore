@@ -30,6 +30,8 @@ GNUmakefile.in
 # Build stuff
 
 *.o
+*.d
+.build-config
 *.gem
 *.res
 *.o
