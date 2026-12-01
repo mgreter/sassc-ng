@@ -192,7 +192,7 @@
       <!-- we don't use fibers, so no need for optimization -->
       <EnableFiberSafeOptimizations>false</EnableFiberSafeOptimizations>
       <!-- Optimize loops to use parallelization if possible -->
-      <EnableParallelCodeGeneration>true</EnableParallelCodeGeneration>
+      <EnableParallelCodeGeneration Condition="'$(EnableASAN)'!='true'">true</EnableParallelCodeGeneration>
       <!-- Use multiple CPUs to compile the source files -->
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
