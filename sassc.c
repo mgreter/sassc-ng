@@ -109,6 +109,11 @@ int main(int argc, char** argv)
   #ifdef _WIN32
   get_argv_utf8(&argc, &argv);
   SetConsoleOutputCP(65001);
+  // Preserve console newline handling while avoiding translation in pipes and files.
+  if (!_isatty(_fileno(stdout)) && _setmode(_fileno(stdout), _O_BINARY) == -1) {
+    perror("Unable to set stdout to binary mode");
+    return EXIT_FAILURE;
+  }
   #endif
 
   // Massively increases output speed!
