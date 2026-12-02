@@ -148,6 +148,15 @@ int main(int argc, char** argv)
 
   // Now parse all passed arguments
   for (i = 1; i < argc; i += 1) {
+    #ifdef _WIN32
+    if (strcmp(argv[i], "--") == 0 && !_isatty(_fileno(stdin)) &&
+        _setmode(_fileno(stdin), _O_BINARY) == -1) {
+      perror("Unable to set stdin to binary mode");
+      sass_delete_getopt(getopt);
+      sass_delete_compiler(compiler);
+      return EXIT_FAILURE;
+    }
+    #endif
     sass_getopt_parse(getopt, argv[i]);
   }
 

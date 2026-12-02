@@ -37,6 +37,41 @@ class StdoutTest(unittest.TestCase):
         )
         self.assertEqual(result.stdout, b'a {\n  color: red;\n}\n')
 
+    def test_stdin_matches_file_for_binary_input(self):
+        plain = '/*! before\u001a after */\r\na { content: "caf\u00e9 \U0001f600"; }\r\n'
+        cases = {
+            'utf8-control-z': plain.encode('utf-8'),
+            'utf16le': b'\xff\xfe' + plain.encode('utf-16le'),
+            'utf16be': b'\xfe\xff' + plain.encode('utf-16be'),
+            'utf16le-empty': b'\xff\xfe',
+            'utf16be-empty': b'\xfe\xff',
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / 'input.scss'
+            for name, source in cases.items():
+                with self.subTest(case=name):
+                    path.write_bytes(source)
+                    args = [str(SASSC), '--quiet', '--style=expanded']
+                    file_result = subprocess.run(args + [str(path)], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                    stream_result = subprocess.run(args + ['--'], input=source, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                    self.assertEqual(stream_result.stdout, file_result.stdout)
+                    with path.open('rb') as redirected:
+                        from_file = subprocess.run(args + ['--'], stdin=redirected, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                    self.assertEqual(from_file.stdout, file_result.stdout)
+                    if 'empty' not in name:
+                        self.assertIn(b'before\x1a after', stream_result.stdout)
+                        self.assertIn('caf\u00e9 \U0001f600'.encode('utf-8'), stream_result.stdout)
+
+    def test_malformed_utf16_is_rejected(self):
+        for data in (b'\xff\xfea', b'\xfe\xff\xd8\x00'):
+            with self.subTest(data=data):
+                result = subprocess.run(
+                    [str(SASSC), '--quiet', '--'], input=data,
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(b'Invalid UTF-8', result.stderr)
+
 
 if __name__ == '__main__':
     if SASSC is None:

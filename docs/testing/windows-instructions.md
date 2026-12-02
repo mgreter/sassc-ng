@@ -1,13 +1,14 @@
 # Testing on Windows
 
-After building SassC, run the stdout byte-level regression tests from the
+After building SassC, run the standard-stream regression tests from the
 SassC directory with Python 3:
 
 ```cmd
 python tests\test_stdout.py bin\sassc.exe
 ```
 
-These verify that redirected CSS output matches an output file byte for byte.
+These verify that redirected CSS output matches an output file byte for byte,
+and that redirected stdin handles control-Z and UTF-16 BOMs like file input.
 
 The official libsass/sassc test suite is located at http://github.com/sass/sass-spec. It's a specialized project just to ensure that Sass works as expected. To run the libsass tests, Ruby should be installed in your system. Download https://www.ruby-lang.org/en/downloads/.
 
