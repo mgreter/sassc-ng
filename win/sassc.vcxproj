@@ -181,7 +181,7 @@
       <WarningLevel>Level3</WarningLevel>
       <AdditionalOptions>/Wall %(AdditionalOptions)</AdditionalOptions>
 
-      <DisableSpecificWarnings>4061;4061;4100;4127;4324;4668;4710;4711;4820;5045;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <DisableSpecificWarnings>4100;4127;4324;4668;4710;4711;4820;5045;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <ExceptionHandling>Sync</ExceptionHandling>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <AdditionalIncludeDirectories>..;posix;$(LIBSASS_INCLUDES_DIR);$(LIBSASS_HEADERS_DIR);$(LIBSASS_INCLUDES_DIR)\sass;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
