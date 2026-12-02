@@ -180,7 +180,17 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <AdditionalOptions>/Wall %(AdditionalOptions)</AdditionalOptions>
-
+      <!--
+        Suppressed /Wall diagnostics:
+        C4100: unused parameters, including those required by interfaces.
+        C4127: constant conditional expressions, including deliberate compile-time tests.
+        C4324: padding caused by explicit alignment requirements.
+        C4668: undefined preprocessor identifiers evaluated as zero in #if expressions.
+        C4710: eligible functions not inlined; inlining is an optimizer decision.
+        C4711: functions automatically inlined; informational optimizer diagnostic.
+        C4820: structure padding, including padding required for alignment.
+        C5045: informational Spectre mitigation diagnostic; suppression does not enable mitigation.
+      -->
       <DisableSpecificWarnings>4100;4127;4324;4668;4710;4711;4820;5045;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <ExceptionHandling>Sync</ExceptionHandling>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
