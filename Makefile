@@ -302,7 +302,7 @@ else
 endif
 
 # Preserve the parent GNU make jobserver when delegating test aggregates.
-test test-native test-specs:
+test test-native test-specs test-full test-probe:
 ifdef SASS_LIBSASS_PATH
 	+$(MAKE) -C "$(SASS_LIBSASS_PATH)" $@ SHELL="$(SHELL)" .SHELLFLAGS="$(.SHELLFLAGS)"
 else
@@ -321,7 +321,7 @@ ifdef SASS_LIBSASS_PATH
 	$(MAKE) -C $(SASS_LIBSASS_PATH) clean
 endif
 
-.PHONY: test test-native test-specs specs clean sassc \
+.PHONY: test test-native test-specs test-full test-probe specs clean sassc \
         all build-static build-shared \
         libsass libsass-static libsass-shared
 .PHONY: FORCE
