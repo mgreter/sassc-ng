@@ -312,12 +312,7 @@ endif
 libsass.res:
 	$(WINDRES) res/libsass.rc -O coff libsass.res
 
-specs: all
-ifdef SASS_LIBSASS_PATH
-	$(MAKE) -C $(SASS_LIBSASS_PATH) test-build
-else
-	$(error SASS_LIBSASS_PATH must be defined)
-endif
+specs: test-specs
 
 clean:
 	rm -f $(OBJECTS) $(DEPFILES) .build-config $(SASSC_EXE) \
