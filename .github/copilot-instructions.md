@@ -19,6 +19,12 @@ Paths, branches, tools, and worktree state may differ in another Visual Studio i
 - For warning cleanup, keep MSVC `/Wall` enabled and C4702 unsuppressed. Address warning classes structurally, one class or logical cleanup at a time; do not introduce blanket suppressions. Confirm the current configuration and build baseline before continuing earlier warning work.
 - The long-term coverage goal is 100%, but do not delete reachable behavior merely to improve a percentage. Investigate uncovered code, add meaningful tests, and remove code only when it is demonstrably dead. Report the exact coverage scope, build, and measurement date; an older GCC-instrumented measurement was 80.75% of `.cpp` lines and 52.00% of compiler-reported branches, not a current or spec-only baseline.
 
+## Investigation follow-ups
+
+- Keep the detailed coverage-discovered investigation inventory in the parent LibSass repository's `docs\coverage-investigation-followups.md` (`..\docs\coverage-investigation-followups.md` from the SassC root). Consult it before resuming the recorded behavior investigations; recheck its dated evidence against the current tree rather than treating every lead as a confirmed public bug.
+- Distinguish public API regressions, internal helper/AST contract failures, source-only suspicions, and test-precondition mistakes. A passing public control can narrow an internal finding; do not broaden the claim without a supported caller-visible reproducer.
+- Preserve and compare complete diagnostics, including every suggested replacement. Verify suggested code parses and preserves behavior; matching a warning identifier or only its first recommendation is insufficient. Keep the volatile backlog out of these always-on instructions.
+
 ## Sass spec tests
 
 - Follow the spec repository's existing conventions and style guide. Prefer feature-oriented HRX archives and focused coverage or regression cases.
