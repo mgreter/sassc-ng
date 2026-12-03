@@ -1,3 +1,22 @@
+ifneq ($(filter 0.% 1.% 2.% 3.%,$(MAKE_VERSION)),)
+$(error GNU make 4.0 or newer required)
+endif
+# The native-test delegation uses cmd by default on Windows; leave SassC's
+# other legacy build recipes' shell selection unchanged.
+ifeq ($(strip $(MAKECMDGOALS)),test)
+ifeq ($(OS),Windows_NT)
+ifeq ($(origin SHELL),default)
+SHELL := cmd.exe
+endif
+endif
+CMD_SHELL := $(filter cmd cmd.exe CMD.EXE,$(notdir $(subst \,/,$(SHELL))))
+ifneq ($(CMD_SHELL),)
+ifeq ($(origin .SHELLFLAGS),default)
+.SHELLFLAGS := /c
+endif
+endif
+endif
+
 CC       ?= cc
 CXX      ?= c++
 RM       ?= rm -f
@@ -285,7 +304,7 @@ endif
 # Delegate once so the parent GNU make jobserver controls native suite jobs.
 test:
 ifdef SASS_LIBSASS_PATH
-	+$(MAKE) -C $(SASS_LIBSASS_PATH) test
+	+$(MAKE) -C "$(SASS_LIBSASS_PATH)" test SHELL="$(SHELL)" .SHELLFLAGS="$(.SHELLFLAGS)"
 else
 	$(error SASS_LIBSASS_PATH must be defined)
 endif
