@@ -314,7 +314,7 @@ libsass.res:
 
 specs: all
 ifdef SASS_LIBSASS_PATH
-	$(MAKE) -C $(SASS_LIBSASS_PATH) test_build
+	$(MAKE) -C $(SASS_LIBSASS_PATH) test-build
 else
 	$(error SASS_LIBSASS_PATH must be defined)
 endif
