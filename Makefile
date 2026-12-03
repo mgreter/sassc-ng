@@ -282,8 +282,13 @@ else
 	$(error SASS_LIBSASS_PATH must be defined)
 endif
 
-test: all
-	$(MAKE) -C $(SASS_LIBSASS_PATH) version
+# Delegate once so the parent GNU make jobserver controls native suite jobs.
+test:
+ifdef SASS_LIBSASS_PATH
+	+$(MAKE) -C $(SASS_LIBSASS_PATH) test
+else
+	$(error SASS_LIBSASS_PATH must be defined)
+endif
 
 libsass.res:
 	$(WINDRES) res/libsass.rc -O coff libsass.res
