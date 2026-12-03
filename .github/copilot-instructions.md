@@ -24,6 +24,9 @@ Paths, branches, tools, and worktree state may differ in another Visual Studio i
 - Keep the detailed coverage-discovered investigation inventory in the parent LibSass repository's `docs\coverage-investigation-followups.md` (`..\docs\coverage-investigation-followups.md` from the SassC root). Consult it before resuming the recorded behavior investigations; recheck its dated evidence against the current tree rather than treating every lead as a confirmed public bug.
 - Distinguish public API regressions, internal helper/AST contract failures, source-only suspicions, and test-precondition mistakes. A passing public control can narrow an internal finding; do not broaden the claim without a supported caller-visible reproducer.
 - Preserve and compare complete diagnostics, including every suggested replacement. Verify suggested code parses and preserves behavior; matching a warning identifier or only its first recommendation is insufficient. Keep the volatile backlog out of these always-on instructions.
+- Selector normalization changes must keep equality, hashing and ordering consistent. Preserve vendor identity and case-sensitive argument contents; case-insensitive dispatch alone does not establish normalized selector identity.
+- For serializer fixes, test roundtrip value semantics and missing components at boundaries, not only successful reparsing or output substrings. Distinguish CSS parsing/clamping from Sass value construction/normalization.
+- Before claiming native-test completeness, reconcile standalone sources with aggregate prerequisites and supported CI discovery. Report configuration-specific skips explicitly. Release-library validation must retain active test checks and select expectations from the library configuration, not assume the test translation unit has identical assertion settings.
 
 ## Sass spec tests
 
