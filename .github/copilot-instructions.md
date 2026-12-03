@@ -6,9 +6,13 @@ This workspace is SassC, the command-line frontend for LibSass. Work often spans
 
 - SassC: `D:\github-sass-4.0\perl-libsass-ng\libsass\sassc`, branch `feature/cxx11-text-performance`.
 - LibSass: `D:\github-sass-4.0\perl-libsass-ng\libsass`, branch `feature/cxx11-text-performance`.
-- Sass spec: `D:\github-sass-4.0\perl-libsass-ng\t\sass-spec`, branch `spec-hrx-style-conversion`.
+- Sass spec: `D:\github-sass-4.0\perl-libsass-ng\libsass\sass-spec`, branch `spec-hrx-style-conversion`.
 
-Always use `perl-libsass-ng\t\sass-spec` for Sass spec work. Ignore the separate checkout under `perl-libsass-ng\libsass\sass-spec`; do not use or modify it for this work.
+Use the LibSass-owned `libsass\sass-spec` submodule for spec work. The previous
+`t\sass-spec` checkout was retained as a non-authoritative backup because Windows
+held a directory handle during migration; its local additions were copied intact.
+Preserve it and the unrelated `libsass\old-sass-spec` directory; do not use them
+as the active spec source. New recursive clones obtain the spec through LibSass.
 
 Paths, branches, tools, and worktree state may differ in another Visual Studio installation or checkout. Locate the repositories and check `git status` and the current branch in each before acting. A change in one repository does not automatically belong to another. Preserve unrelated tracked and untracked work; in particular, `win\sassc.sln` was already modified in SassC at the time of this handoff. Do not clean generated or untracked files without establishing ownership.
 
