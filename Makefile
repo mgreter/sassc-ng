@@ -1,9 +1,9 @@
 ifneq ($(filter 0.% 1.% 2.% 3.%,$(MAKE_VERSION)),)
 $(error GNU make 4.0 or newer required)
 endif
-# The native-test delegation uses cmd by default on Windows; leave SassC's
-# other legacy build recipes' shell selection unchanged.
-ifeq ($(strip $(MAKECMDGOALS)),test)
+# Test delegation uses cmd by default on Windows; leave SassC's other legacy
+# build recipes' shell selection unchanged.
+ifneq ($(filter test test-native test-specs,$(MAKECMDGOALS)),)
 ifeq ($(OS),Windows_NT)
 ifeq ($(origin SHELL),default)
 SHELL := cmd.exe
@@ -301,10 +301,10 @@ else
 	$(error SASS_LIBSASS_PATH must be defined)
 endif
 
-# Delegate once so the parent GNU make jobserver controls native suite jobs.
-test:
+# Preserve the parent GNU make jobserver when delegating test aggregates.
+test test-native test-specs:
 ifdef SASS_LIBSASS_PATH
-	+$(MAKE) -C "$(SASS_LIBSASS_PATH)" test SHELL="$(SHELL)" .SHELLFLAGS="$(.SHELLFLAGS)"
+	+$(MAKE) -C "$(SASS_LIBSASS_PATH)" $@ SHELL="$(SHELL)" .SHELLFLAGS="$(.SHELLFLAGS)"
 else
 	$(error SASS_LIBSASS_PATH must be defined)
 endif
@@ -326,7 +326,7 @@ ifdef SASS_LIBSASS_PATH
 	$(MAKE) -C $(SASS_LIBSASS_PATH) clean
 endif
 
-.PHONY: test specs clean sassc \
+.PHONY: test test-native test-specs specs clean sassc \
         all build-static build-shared \
         libsass libsass-static libsass-shared
 .PHONY: FORCE
