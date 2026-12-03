@@ -3,7 +3,7 @@ $(error GNU make 4.0 or newer required)
 endif
 # Test delegation uses cmd by default on Windows; leave SassC's other legacy
 # build recipes' shell selection unchanged.
-ifneq ($(filter test test-native test-specs,$(MAKECMDGOALS)),)
+ifneq ($(filter test test-native test-specs test-full test-probe specs,$(MAKECMDGOALS)),)
 ifeq ($(OS),Windows_NT)
 ifeq ($(origin SHELL),default)
 SHELL := cmd.exe
