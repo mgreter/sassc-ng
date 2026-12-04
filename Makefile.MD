@@ -59,11 +59,14 @@ make SASS_LIBSASS_PATH="$PWD/../../libsass" specs
 ```
 
 `install` installs SassC and invokes the corresponding LibSass install target.
-`make -j4 test` delegates once to LibSass's native C/C++ test aggregate, preserving
-GNU make's jobserver. It neither builds the CLI nor runs Sass specs, Python/Go
-tests, or package installers. The native tests build LibSass as needed and accept
-`LIBSASS_TEST_LIB` for an external static archive (use an absolute path).
-`specs` remains a separate opt-in delegation to LibSass's `test_build`.
+`make -j4 test` delegates to LibSass's native C/C++ test aggregate. Make builds
+its binaries first; a separate bounded runner then executes suites directly with
+concise progress. Use `NATIVE_TEST_ARGS="--verbose"` for detailed output. It neither
+builds the CLI nor runs Sass specs, Python/Go tests, or package installers. The native
+tests build LibSass as needed and accept `LIBSASS_TEST_LIB` for an external static
+archive (use an absolute path). `specs` remains a separate opt-in delegation to
+LibSass's `test_build`. To install the optional HRX utility alongside SassC, run
+`make -C <libsass-path> install-hrx-util` with the same `PREFIX` and `DESTDIR`.
 See LibSass's `docs/build-with-makefiles.md` for test discovery, framework,
 release assertions, configuration, isolated outputs and explicit platform skips.
 
