@@ -16,6 +16,9 @@ Use the LibSass-owned `libsass\sass-spec` submodule for spec work. The previous
 held a directory handle during migration; its local additions were copied intact.
 Preserve it and the unrelated `libsass\old-sass-spec` directory; do not use them
 as the active spec source. New recursive clones obtain the spec through LibSass.
+The SassC checkout at `libsass\sassc` is separate from the Perl parent's
+`plugins\sassc` submodule, which has its own pinned revision. For this SassC
+branch on a new host, clone it separately at `libsass\sassc`.
 
 Paths, branches, tools, and worktree state may differ in another Visual Studio installation or checkout. Locate the repositories and check `git status` and the current branch in each before acting. A change in one repository does not automatically belong to another. Preserve unrelated tracked and untracked work; at the 2026-12-05 handoff `win\sassc.vcxproj` and `win\sassc.vcxproj.filters` had pre-existing edits. Do not clean generated or untracked files without establishing ownership.
 
@@ -49,6 +52,8 @@ Paths, branches, tools, and worktree state may differ in another Visual Studio i
 
 - The user would like a future investigation into whether SassC can offer a filesystem watch option. LibSass `docs\watching.md` describes host-managed watching and dependency inventory; investigate platform support, dependency changes and failure handling before designing a CLI option.
 - LibSass's refreshed `docs` provide practical API examples and build/test guidance. The user moved the earlier documentation to `docs-old`; retain it as historical reference, not current API guidance.
+- The user plans to check POSIX on Linux. Runner timeout, recovery and descendant-cleanup behavior was exercised on Windows; POSIX process groups, worker pipes and SIGPIPE handling remain unvalidated. Run the runner regression suites and native/spec aggregates on Linux; also verify GCC/Clang and Autotools as applicable. Restored bounded timeout/recovery tests are committed; do not mistake the earlier removal for current behavior.
+- A prior Windows `TEST_WRAP=no` run failed in `test_api_995` because a skipped output-write check was reported as assertion-free by the harness. Both the old individual target and the direct runner showed it; confirm whether it reproduces on Linux before treating it as a runner regression.
 - MSVC Release x64 passed 15,344 native spec cases after fixing the warning bitset. Previously failing Debug cases passed, but a full Debug run was not established. The MSVC native runner and harness projects do not build the complete suite, plugin fixtures or manifest automatically; investigate integration and explicitly report unsupported tests.
 - The standalone LibSass MSVC shared project previously failed to link due to color translation units missing from `win\libsass.targets`; SassC and the MSVC runner add them separately. Verify current state before changing shared source lists or claiming every configuration works.
 - SassC `win\pgo-benchmark.ps1` provides opt-in MSVC benchmark-trained PGO. Training and Optimize use separate intermediates but share profile output; use Build, not Rebuild, for Optimize so collected profiles are not deleted. Ordinary Release remains non-PGO.
@@ -56,4 +61,5 @@ Paths, branches, tools, and worktree state may differ in another Visual Studio i
 - The native and Perl spec runners compare warnings and errors separately and count failed cases appropriately; native timings use per-case durations, with timeout values estimated. Dart Sass is canonical. A local Dart 1.109.0-dev source build was needed to validate newer opacity deprecation warnings; do not assume installed Dart versions match fixtures.
 - Full diagnostic audits have found differences in older cases; normal runner success alone does not establish exact full-stderr agreement. Check source history and reasonableness before changing fixtures. Earlier full Dart Sass runs were not completed.
 - A prior Sass spec history rewrite has backup branch `backup-spec-before-if-diagnostics-8b2a82b`; check current history and remote state before any further rewrite or push.
-- Before this handoff, SassC `3be2187`, LibSass `767c16b6`, Sass spec `883a46a63`, and Perl parent `1778686` were pushed on `libsass-ng-dez-26`. Recheck current HEADs, upstreams and worktrees; these are historical reference points, not assumptions.
+- The Windows spec checkout has six pre-existing zero-byte untracked files: `scripts\update-spec-gitignore.js`, `spec\.gitignore`, `spec\core_functions\color\same\alpha_difference_coverage.hrx`, `spec\core_functions\meta\private_member_lookup_error.hrx`, `spec\selectors\parent_suffix_invalid.hrx` and `test\spec-gitignore.test.ts`. They are not in the pushed branch and their intended contents are unknown; preserve them locally rather than treating them as functional tests.
+- Before this handoff, SassC `4b1e4f0`, LibSass `7feb4a6b`, Sass spec `883a46a63`, and Perl parent `b642df5` were pushed on `libsass-ng-dez-26`. Recheck current HEADs, upstreams and worktrees; these are historical reference points, not assumptions.
