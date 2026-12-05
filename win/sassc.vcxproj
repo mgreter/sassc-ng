@@ -297,6 +297,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="cpp.hint" />
+    <None Include="pgo-benchmark.ps1" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\src\ast_colors.hpp" />

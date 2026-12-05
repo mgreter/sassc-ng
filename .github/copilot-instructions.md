@@ -20,7 +20,7 @@ The SassC checkout at `libsass\sassc` is separate from the Perl parent's
 `plugins\sassc` submodule, which has its own pinned revision. For this SassC
 branch on a new host, clone it separately at `libsass\sassc`.
 
-Paths, branches, tools, and worktree state may differ in another Visual Studio installation or checkout. Locate the repositories and check `git status` and the current branch in each before acting. A change in one repository does not automatically belong to another. Preserve unrelated tracked and untracked work; at the 2026-12-05 handoff `win\sassc.vcxproj` and `win\sassc.vcxproj.filters` had pre-existing edits. Do not clean generated or untracked files without establishing ownership.
+Paths, branches, tools, and worktree state may differ in another Visual Studio installation or checkout. Locate the repositories and check `git status` and the current branch in each before acting. A change in one repository does not automatically belong to another. Preserve unrelated tracked and untracked work. Do not clean generated or untracked files without establishing ownership.
 
 ## Working conventions
 
