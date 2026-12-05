@@ -72,3 +72,23 @@ The executable will be in the bin folder under sassc (`sassc\bin\sassc.exe`). To
 ```cmd
 sassc\bin\sassc [input file] > output.css
 ```
+
+## Benchmark-trained MSVC PGO
+
+The ordinary Release build is not profile-guided. To produce a separate PGO
+build, install the framework benchmark dependencies as described in
+`libsass\bench\README.md`, and run the following from a Visual Studio Developer
+PowerShell with MSBuild and Node.js on `PATH`:
+
+```powershell
+.\win\pgo-benchmark.ps1 -Platform x64 -Runs 1
+```
+
+The script builds an instrumented SassC, runs the framework benchmark, then
+links an optimized executable using the collected profiles. It reports the
+executable and logs under a unique `sassc\bin\pgo` directory; it does not
+replace the normal Release binary. Use `-Platform Win32` for a 32-bit build,
+`-Runs` to change training repetitions, or `-MSBuild` and `-Node` to select
+specific executables. The training and optimized builds share their profile
+output directory but use separate intermediate directories; do not clean the
+profile output between those phases.
