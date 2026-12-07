@@ -1,34 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="14.0" DefaultTargets="GitVersion;Main" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <SASSC_VERSION>[NA]</SASSC_VERSION>
-    <LIBSASS_VERSION>[NA]</LIBSASS_VERSION>
-    <LIBSASS_DIR Condition="'$(LIBSASS_DIR)' == ''">..\..</LIBSASS_DIR>
-    <LIBSASS_SRC_DIR>$(LIBSASS_DIR)\src</LIBSASS_SRC_DIR>
-    <LIBSASS_HEADERS_DIR>$(LIBSASS_DIR)\src</LIBSASS_HEADERS_DIR>
-    <LIBSASS_INCLUDES_DIR>$(LIBSASS_DIR)\include</LIBSASS_INCLUDES_DIR>
+    <LIBSASS_DIR Condition="'$(LIBSASS_DIR)' == ''">$(MSBuildThisFileDirectory)..\..</LIBSASS_DIR>
+    <LIBSASS_INCLUDES_DIR Condition="'$(SasscInstalled)' != 'true'">$(LIBSASS_DIR)\include</LIBSASS_INCLUDES_DIR>
+    <LIBSASS_INCLUDES_DIR Condition="'$(SasscInstalled)' == 'true'">$(LibSassPackageRoot)\include</LIBSASS_INCLUDES_DIR>
+    <LibSassLinkage Condition="'$(LibSassLinkage)' == ''">Static</LibSassLinkage>
+    <LibSassBuildType Condition="'$(Configuration)' == 'Debug' or '$(Configuration)' == 'Debug without static runtime'">Debug</LibSassBuildType>
+    <LibSassBuildType Condition="'$(LibSassBuildType)' == ''">Release</LibSassBuildType>
+    <LibSassRuntime Condition="'$(Configuration)' == 'Debug without static runtime' or '$(Configuration)' == 'Release without static runtime'">MD</LibSassRuntime>
+    <LibSassRuntime Condition="'$(LibSassRuntime)' == ''">MT</LibSassRuntime>
+    <LibSassProjectConfig>$(LibSassBuildType) Static</LibSassProjectConfig>
+    <LibSassProjectConfig Condition="'$(LibSassRuntime)' == 'MT'">$(LibSassBuildType) Static MT</LibSassProjectConfig>
+    <LibSassProjectConfig Condition="'$(Configuration)' == 'Debug' and ('$(Platform)' == 'Win32' or '$(Platform)' == 'x64')">Debug Static MT ASAN</LibSassProjectConfig>
+    <LibSassArch>$(Platform)</LibSassArch>
+    <LibSassArch Condition="'$(Platform)' == 'Win32'">x86</LibSassArch>
+    <LibSassPackageVariant>Static$(LibSassRuntime)</LibSassPackageVariant>
+    <LibSassPackageVariant Condition="'$(LibSassLinkage)' == 'Shared'">Shared</LibSassPackageVariant>
+    <LibSassPackageLib>$(LibSassPackageRoot)\lib\$(LibSassArch)\$(LibSassBuildType)\$(LibSassPackageVariant)\libsass.lib</LibSassPackageLib>
   </PropertyGroup>
-  <Target Name="GitVersion">
-    <Exec Command="git -C .. describe --abbrev=4 --dirty --always --tags" LogStandardErrorAsError="true" ContinueOnError="true" ConsoleToMSBuild="true">
+  <Target Name="GitVersion" BeforeTargets="ClCompile">
+    <Exec Command="git -C &quot;$(MSBuildThisFileDirectory)..&quot; describe --abbrev=4 --dirty --always --tags" ContinueOnError="WarnAndContinue" ConsoleToMSBuild="true">
       <Output TaskParameter="ConsoleOutput" PropertyName="SASSC_VERSION" />
     </Exec>
-    <Exec Command="git -C $(LIBSASS_DIR) describe --abbrev=4 --dirty --always --tags" LogStandardErrorAsError="true" ContinueOnError="true" ConsoleToMSBuild="true">
-      <Output TaskParameter="ConsoleOutput" PropertyName="LIBSASS_VERSION" />
-    </Exec>
-  </Target>
-  <Target Name="VersionMacros">
     <ItemGroup>
       <ClCompile>
         <PreprocessorDefinitions>%(PreprocessorDefinitions);SASSC_VERSION="$(SASSC_VERSION)"</PreprocessorDefinitions>
-        <PreprocessorDefinitions>%(PreprocessorDefinitions);LIBSASS_VERSION="$(LIBSASS_VERSION)"</PreprocessorDefinitions>
       </ClCompile>
     </ItemGroup>
   </Target>
-  <Target Name="Main">
-    <Message Text="sassc: $(SASSC_VERSION)" />
-    <Message Text="libsass: $(LIBSASS_VERSION)" />
-    <CallTarget Targets="VersionMacros" />
-    <CallTarget Targets="Build" />
+  <Target Name="ValidateLibSassPackage" BeforeTargets="PrepareForBuild" Condition="'$(SasscInstalled)' == 'true'">
+    <Error Condition="'$(LibSassPackageRoot)' == ''" Text="Set LibSassPackageRoot to the installed LibSass package directory." />
+    <Error Condition="'$(LibSassLinkage)' != 'Static' and '$(LibSassLinkage)' != 'Shared'" Text="LibSassLinkage must be Static or Shared." />
+    <Error Condition="!Exists('$(LIBSASS_INCLUDES_DIR)\sass.h')" Text="LibSass public headers not found under $(LIBSASS_INCLUDES_DIR)." />
+    <Error Condition="!Exists('$(LibSassPackageLib)')" Text="LibSass library not found: $(LibSassPackageLib)." />
+    <Error Condition="'$(LibSassLinkage)' == 'Shared' and !Exists('$(LibSassPackageRoot)\bin\$(LibSassArch)\$(LibSassBuildType)\libsass.dll')" Text="LibSass DLL not found in the package." />
   </Target>
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -129,13 +135,13 @@
     </ProjectConfiguration>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
-  <PropertyGroup Condition="'$(Configuration)'!='Debug'" Label="Configuration">
+  <PropertyGroup Condition="'$(LibSassBuildType)'!='Debug'" Label="Configuration">
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <EnableASAN>false</EnableASAN>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+  <PropertyGroup Condition="'$(LibSassBuildType)'=='Debug'" Label="Configuration">
     <WholeProgramOptimization>false</WholeProgramOptimization>
-    <EnableASAN Condition="!$(Platform.startsWith('arm'))">true</EnableASAN>
+    <EnableASAN Condition="'$(Configuration)' == 'Debug' and !$(Platform.startsWith('arm'))">true</EnableASAN>
   </PropertyGroup>
   <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release without static runtime|x64'">
     <PlatformToolset>v145</PlatformToolset>
@@ -174,16 +180,17 @@
     <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{E4030474-AFC9-4CC6-BEB6-D846F631502B}</ProjectGuid>
+    <ProjectGuid Condition="'$(SasscInstalled)' != 'true'">{E4030474-AFC9-4CC6-BEB6-D846F631502B}</ProjectGuid>
+    <ProjectGuid Condition="'$(SasscInstalled)' == 'true'">{BC259440-4F62-49C5-8B72-11E96549472D}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
-    <RootNamespace>libsass</RootNamespace>
+    <RootNamespace>sassc</RootNamespace>
   </PropertyGroup>
   <PropertyGroup Label="Common Properties">
     <ConfigurationType>Application</ConfigurationType>
     <CharacterSet>Unicode</CharacterSet>
     <TargetName>sassc</TargetName>
-    <OutDir>$(SolutionDir)..\bin\</OutDir>
-    <IntDir>$(SolutionDir)..\bin\$(Configuration)\obj\</IntDir>
+    <OutDir>$(MSBuildThisFileDirectory)..\bin\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)..\bin\$(Platform)\$(Configuration)\$(MSBuildProjectName)\obj\</IntDir>
   </PropertyGroup>
   <PropertyGroup Label="VS2013 toolset selection" Condition="'$(VisualStudioVersion)' == '12.0'">
     <PlatformToolset>v120</PlatformToolset>
@@ -206,10 +213,10 @@
   <ImportGroup Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
-  <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+  <PropertyGroup Condition="'$(LibSassBuildType)'=='Debug'">
     <UseDebugLibraries>true</UseDebugLibraries>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)'!='Debug'">
+  <PropertyGroup Condition="'$(LibSassBuildType)'!='Debug'">
     <UseDebugLibraries>false</UseDebugLibraries>
   </PropertyGroup>
   <ItemDefinitionGroup>
@@ -228,7 +235,11 @@
       <DisableSpecificWarnings>4100;4324;4710;4711;4820;5045;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <ExceptionHandling>Sync</ExceptionHandling>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
-      <AdditionalIncludeDirectories>..;posix;$(LIBSASS_INCLUDES_DIR);$(LIBSASS_HEADERS_DIR);$(LIBSASS_INCLUDES_DIR)\sass;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..;posix;$(LIBSASS_INCLUDES_DIR);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary Condition="'$(LibSassRuntime)|$(LibSassBuildType)' == 'MT|Debug'">MultiThreadedDebug</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(LibSassRuntime)|$(LibSassBuildType)' == 'MD|Debug'">MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(LibSassRuntime)|$(LibSassBuildType)' == 'MT|Release'">MultiThreaded</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(LibSassRuntime)|$(LibSassBuildType)' == 'MD|Release'">MultiThreadedDLL</RuntimeLibrary>
       <PreprocessorDefinitions Condition="'$(Platform)'=='x86'">WIN32;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Platform)'=='x64'">WIN64;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Platform)'=='arm'">ARM;_CONSOLE;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -243,6 +254,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <StackReserveSize>2097152</StackReserveSize>
+      <AdditionalDependencies Condition="'$(SasscInstalled)' == 'true'">$(LibSassPackageLib);%(AdditionalDependencies)</AdditionalDependencies>
       <LinkTimeCodeGeneration Condition="'$(Configuration)'=='Training'">UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
       <LinkTimeCodeGeneration Condition="'$(Configuration)'=='Optimize'">PGOptimization</LinkTimeCodeGeneration>
       <LinkTimeCodeGeneration Condition="'$(Configuration)'=='Release'">UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
@@ -250,7 +262,7 @@
       <AdditionalOptions Condition="'$(Configuration)'=='Optimize'">/USEPROFILE %(AdditionalOptions)</AdditionalOptions>
     </Link>
   </ItemDefinitionGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+  <ItemDefinitionGroup Condition="'$(LibSassBuildType)'=='Debug'">
     <ClCompile>
       <StringPooling>false</StringPooling>
       <Optimization>Disabled</Optimization>
@@ -269,7 +281,7 @@
       </Link>
     </ClCompile>
   </ItemDefinitionGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)'!='Debug'">
+  <ItemDefinitionGroup Condition="'$(LibSassBuildType)'!='Debug'">
     <ClCompile>
       <StringPooling>true</StringPooling>
       <Optimization>MaxSpeed</Optimization>
@@ -288,23 +300,24 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
     </Link>
   </ItemDefinitionGroup>
-  <Import Project="$(LIBSASS_DIR)\win\libsass.targets" />
   <ItemGroup>
-    <ClCompile Include="..\..\src\ast_colors.cpp" />
-    <ClCompile Include="..\..\src\col_channel.cpp" />
-    <ClCompile Include="..\..\src\col_space.cpp" />
     <ClCompile Include="..\sassc.c" />
-  </ItemGroup>
-  <ItemGroup>
+    <ClInclude Include="..\sassc_version.h" />
     <None Include="cpp.hint" />
     <None Include="pgo-benchmark.ps1" />
+    <None Include="sassc-copilot-edit.vcxproj.filters" />
   </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="..\..\src\ast_colors.hpp" />
-    <ClInclude Include="..\..\src\col_channel.hpp" />
-    <ClInclude Include="..\..\src\col_space.hpp" />
-    <ClInclude Include="..\..\src\shim\optional.hpp" />
+  <ItemGroup Condition="'$(SasscInstalled)' != 'true'">
+    <ProjectReference Include="$(LIBSASS_DIR)\win\libsass.vcxproj">
+      <Project>{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}</Project>
+      <SetConfiguration>Configuration=$(LibSassProjectConfig)</SetConfiguration>
+      <GlobalPropertiesToRemove>OutDir;IntDir</GlobalPropertiesToRemove>
+      <LinkLibraryDependencies>true</LinkLibraryDependencies>
+    </ProjectReference>
   </ItemGroup>
+  <Target Name="CopyInstalledLibSass" AfterTargets="Build" Condition="'$(SasscInstalled)' == 'true' and '$(LibSassLinkage)' == 'Shared'">
+    <Copy SourceFiles="$(LibSassPackageRoot)\bin\$(LibSassArch)\$(LibSassBuildType)\libsass.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

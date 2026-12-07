@@ -1,77 +1,66 @@
-# Building On Windows
+# Building on Windows
 
-To build SassC, the following pre-requisites must be met:
+Use Visual Studio 2026 with the C++ desktop workload and Windows SDK. The
+current x86 and x64 projects select the v145 toolset. Git is recommended for
+version information; if version discovery fails, the build emits a warning.
 
-* Local copy of the LibSass source.
-* Visual Studio 2013 Express for Desktop or higher.
+## Development checkout
 
-Additionally, it is recommended to have `git` installed and available in `PATH`, so to deduce the `libsass` and `sassc` version information. For instance, if GitHub for Windows (https://windows.github.com/) is installed, the `PATH` will have an entry resembling: `X:\Users\<YOUR_NAME>\AppData\Local\GitHub\PortableGit_<SOME_GUID>\cmd\` (where `X` is the drive letter of system drive). If `git` is not available, inquiring the LibSass and SassC versions will result in `[NA]`.
-
-> Note that with `Debug` or `Release` we statically compile VC runtime libraries (e.g. `MSVCP140.dll`) in sassc.exe which result in self-dependent / portable binary that is comparatively large in size. There are separate build configurations for shared runtime: `Debug without static runtime` and `Release without static runtime`, which produce the binary dependent on [VS2015 Redistributable package](https://www.microsoft.com/en-gb/download/details.aspx?id=48145) on the target system. If your target system (where you want to execute sassc.exe) already has VCR (via redistributable pack or Visual Studio itself), it is highly recommended to use this shared configuration. This way when the shared runtime libs receive an updated (performance improvements or bug fixes), the statically compiled image will not be able to take advantage of such updates.
-
-## Obtaining the Sources:
-
-If `git` in available in `PATH`, open `cmd` or `PowerShell` and run:
-
-```cmd
-:: clone LibSass repository:
-cd projects
-git clone https://github.com/sass/libsass
-
-:: clone SassC repository inside `libsass\`:
-cd libsass
-git clone https://github.com/sass/sassc
-```
-
-Otherwise download LibSass and SassC sources from github, unzip and arrange so the structure looks like: `libsass\sassc`. If you want LibSass repo directory to be placed somewhere else, then set the environment variable `LIBSASS_DIR` with relative path based at the location of `sassc.sln`.
-
-## From Visual Studio:
-Open `projects\libsass\sassc\win\sassc.sln`, and do the finger dance `Ctrl+Shift+B` (or right-click sassc.sln and select Build) to build `sassc.exe`.
-
-Visual Studio will form the filtered source tree as shown below:
-
-![image](https://cloud.githubusercontent.com/assets/3840695/9313507/f4da01f0-452b-11e5-9276-bed0acc06263.png)
-
-`Header Files` contains the `.h` and `.hpp` files, while `Source Files` covers `.c` and `.cpp` of SassC. `LibSass\Header Files` and `LibSass\Source Files` contain headers and source of LibSass. The other used headers/sources will appear under `External Dependencies`. 
-
-The executable will be in the bin folder under sassc (`sassc\bin\sassc.exe`).
-
-## From Command Line Interface:
-
-Notice that in the following commands:
-
-* If the platform is 32-bit Windows, replace `ProgramFiles(x86)` with `ProgramFiles`.
-* To build with Visual Studio 2015, replace `12.0` with `14.0` in the aforementioned command.
-* To build 32-bit binary, add `/p:Platform=Win32`.
-* To build 64-bit binary, add `/p:platform=Win64`.
-
-For example, in `cmd`, run:
-
-```cmd
-cd projects\libsass\sassc
-
-:: 32-bit debug build with statically compiled runtime libs:
-"%ProgramFiles(x86)%\MSBuild\12.0\Bin\MSBuild" win\sassc.sln ^
-/p:Configuration=Debug /p:Platform=Win32
-```
-
-In `PowerShell`, the above variant would be:
+Place the separate SassC checkout at `libsass\sassc` and open
+`win\sassc.sln`. The solution builds LibSass in its own project and links
+SassC to its static library; SassC no longer compiles LibSass sources. The
+additional native runner and test projects remain opt-in. The equivalent
+command from a Visual Studio Developer PowerShell is:
 
 ```powershell
-cd projects\libsass\sassc
-
-# 64-bit release build without statically compiled runtime libs:
-&"${env:ProgramFiles(x86)}\MSBuild\12.0\Bin\MSBuild" win\sassc.sln `
-/p:Configuration='Release without static runtime' /p:Platform=Win64
+msbuild .\win\sassc.sln /p:Configuration=Release /p:Platform=x64
 ```
 
-You can also override the `LIBSASS_DIR` path by augmenting msbuild properties, such as: `/p:LIBSASS_DIR=../../some/path/leading/to/libsass;Configuration=Release`.
+The executable is `bin\sassc.exe`. Direct builds of `win\sassc.vcxproj` also
+build the referenced library. `Debug` and `Release` use the static C runtime;
+`Debug without static runtime` and `Release without static runtime` use the DLL
+runtime. Both Debug variants use a debug library. On x86 and x64, the default
+Debug development build enables AddressSanitizer in both SassC and LibSass;
+its runtime must be available on `PATH` to run outside Visual Studio. Builds
+of different configurations overwrite the same executable, so copy it
+elsewhere if it must be retained.
 
-The executable will be in the bin folder under sassc (`sassc\bin\sassc.exe`). To run it, simply try something like
+## Installed library consumer
 
-```cmd
-sassc\bin\sassc [input file] > output.css
+`win\sassc-installed.sln` does not reference the LibSass source tree. Build and
+stage the required configurations using the `StagePackage` target described in
+LibSass's `docs\build.md`, then set the `LibSassPackageRoot` environment
+variable before opening Visual Studio, or pass it as an MSBuild property. The
+package uses these paths, with `x86` or `x64` and `Debug` or `Release`
+substituted as needed:
+
+```text
+include\sass.h and include\sass\...
+lib\x64\Release\StaticMT\libsass.lib
+lib\x64\Release\StaticMD\libsass.lib
+lib\x64\Release\Shared\libsass.lib
+bin\x64\Release\libsass.dll
 ```
+
+The static libraries must use the matching MSVC toolset and runtime: `StaticMT`
+uses `/MT` (or `/MTd` in Debug), and `StaticMD` uses `/MD` (or `/MDd`). The
+`Shared` library is the DLL import library, not the static library. Only the
+selected variant is required. The DLL is copied beside `sassc.exe` for shared
+linking, and the matching Visual C++ runtime must also be installed. For
+example:
+
+```powershell
+msbuild .\win\sassc-installed.sln /p:Configuration=Release /p:Platform=x64 `
+  /p:LibSassPackageRoot=C:\path\to\libsass-package
+msbuild .\win\sassc-installed.sln '/p:Configuration=Release without static runtime' `
+  /p:Platform=x64 /p:LibSassPackageRoot=C:\path\to\libsass-package /p:LibSassLinkage=Shared
+```
+
+The installed solution defaults to static linkage. Missing headers, library,
+or DLL are reported as build errors. `LibSassLinkage=Shared` selects the DLL
+and import library; the runtime configuration is still chosen separately. Its
+Debug configuration instruments SassC with AddressSanitizer, but the staged
+library itself is not instrumented.
 
 ## Benchmark-trained MSVC PGO
 

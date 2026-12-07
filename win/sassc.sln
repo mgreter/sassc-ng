@@ -1,4 +1,4 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.12.12412.261 stable
@@ -43,6 +43,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "native-harness", "..\..\win
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "native-harness-cpp", "..\..\win\native-harness-cpp.vcxproj", "{F765CC17-4BE2-4338-98A9-94A436A87904}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "libsass", "..\..\win\libsass.vcxproj", "{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug without static runtime|arm = Debug without static runtime|arm
@@ -71,6 +73,54 @@ Global
 		Training|x86 = Training|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug|x64.ActiveCfg = Debug Static MT ASAN|x64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug|x64.Build.0 = Debug Static MT ASAN|x64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug|x86.ActiveCfg = Debug Static MT ASAN|Win32
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug|x86.Build.0 = Debug Static MT ASAN|Win32
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug|arm.ActiveCfg = Debug Static MT|arm
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug|arm.Build.0 = Debug Static MT|arm
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug|arm64.ActiveCfg = Debug Static MT|arm64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug|arm64.Build.0 = Debug Static MT|arm64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug without static runtime|x64.ActiveCfg = Debug Static|x64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug without static runtime|x64.Build.0 = Debug Static|x64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug without static runtime|x86.ActiveCfg = Debug Static|Win32
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug without static runtime|x86.Build.0 = Debug Static|Win32
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug without static runtime|arm.ActiveCfg = Debug Static|arm
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug without static runtime|arm.Build.0 = Debug Static|arm
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug without static runtime|arm64.ActiveCfg = Debug Static|arm64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Debug without static runtime|arm64.Build.0 = Debug Static|arm64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release|x64.ActiveCfg = Release Static MT|x64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release|x64.Build.0 = Release Static MT|x64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release|x86.ActiveCfg = Release Static MT|Win32
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release|x86.Build.0 = Release Static MT|Win32
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release|arm.ActiveCfg = Release Static MT|arm
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release|arm.Build.0 = Release Static MT|arm
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release|arm64.ActiveCfg = Release Static MT|arm64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release|arm64.Build.0 = Release Static MT|arm64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release without static runtime|x64.ActiveCfg = Release Static|x64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release without static runtime|x64.Build.0 = Release Static|x64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release without static runtime|x86.ActiveCfg = Release Static|Win32
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release without static runtime|x86.Build.0 = Release Static|Win32
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release without static runtime|arm.ActiveCfg = Release Static|arm
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release without static runtime|arm.Build.0 = Release Static|arm
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release without static runtime|arm64.ActiveCfg = Release Static|arm64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Release without static runtime|arm64.Build.0 = Release Static|arm64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Training|x64.ActiveCfg = Release Static MT|x64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Training|x64.Build.0 = Release Static MT|x64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Training|x86.ActiveCfg = Release Static MT|Win32
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Training|x86.Build.0 = Release Static MT|Win32
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Training|arm.ActiveCfg = Release Static MT|arm
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Training|arm.Build.0 = Release Static MT|arm
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Training|arm64.ActiveCfg = Release Static MT|arm64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Training|arm64.Build.0 = Release Static MT|arm64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Optimize|x64.ActiveCfg = Release Static MT|x64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Optimize|x64.Build.0 = Release Static MT|x64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Optimize|x86.ActiveCfg = Release Static MT|Win32
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Optimize|x86.Build.0 = Release Static MT|Win32
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Optimize|arm.ActiveCfg = Release Static MT|arm
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Optimize|arm.Build.0 = Release Static MT|arm
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Optimize|arm64.ActiveCfg = Release Static MT|arm64
+		{A823D28F-AE10-47FD-90A0-2B2C7D55DF49}.Optimize|arm64.Build.0 = Release Static MT|arm64
 		{BC7EF4F4-2674-4B05-B120-86A1AE329BA0}.Debug without static runtime|arm.ActiveCfg = Debug|x64
 		{BC7EF4F4-2674-4B05-B120-86A1AE329BA0}.Debug without static runtime|arm64.ActiveCfg = Debug|x64
 		{BC7EF4F4-2674-4B05-B120-86A1AE329BA0}.Debug without static runtime|x64.ActiveCfg = Debug|x64
@@ -215,10 +265,10 @@ Global
 		{F765CC17-4BE2-4338-98A9-94A436A87904}.Training|arm64.ActiveCfg = Release|x64
 		{F765CC17-4BE2-4338-98A9-94A436A87904}.Training|x64.ActiveCfg = Release|x64
 		{F765CC17-4BE2-4338-98A9-94A436A87904}.Training|x86.ActiveCfg = Release|Win32
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug without static runtime|arm.ActiveCfg = Debug without static runtime|x64
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug without static runtime|arm.Build.0 = Debug without static runtime|x64
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug without static runtime|arm64.ActiveCfg = Debug without static runtime|x64
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug without static runtime|arm64.Build.0 = Debug without static runtime|x64
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug without static runtime|arm.ActiveCfg = Debug without static runtime|arm
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug without static runtime|arm.Build.0 = Debug without static runtime|arm
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug without static runtime|arm64.ActiveCfg = Debug without static runtime|arm64
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug without static runtime|arm64.Build.0 = Debug without static runtime|arm64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug without static runtime|x64.ActiveCfg = Debug without static runtime|x64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug without static runtime|x64.Build.0 = Debug without static runtime|x64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug without static runtime|x86.ActiveCfg = Debug without static runtime|Win32
@@ -231,18 +281,18 @@ Global
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug|x64.Build.0 = Debug|x64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug|x86.ActiveCfg = Debug|Win32
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Debug|x86.Build.0 = Debug|Win32
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Optimize|arm.ActiveCfg = Optimize|x64
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Optimize|arm.Build.0 = Optimize|x64
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Optimize|arm64.ActiveCfg = Optimize|x64
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Optimize|arm64.Build.0 = Optimize|x64
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Optimize|arm.ActiveCfg = Optimize|arm
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Optimize|arm.Build.0 = Optimize|arm
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Optimize|arm64.ActiveCfg = Optimize|arm64
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Optimize|arm64.Build.0 = Optimize|arm64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Optimize|x64.ActiveCfg = Optimize|x64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Optimize|x64.Build.0 = Optimize|x64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Optimize|x86.ActiveCfg = Optimize|Win32
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Optimize|x86.Build.0 = Optimize|Win32
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release without static runtime|arm.ActiveCfg = Release without static runtime|x64
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release without static runtime|arm.Build.0 = Release without static runtime|x64
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release without static runtime|arm64.ActiveCfg = Release without static runtime|x64
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release without static runtime|arm64.Build.0 = Release without static runtime|x64
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release without static runtime|arm.ActiveCfg = Release without static runtime|arm
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release without static runtime|arm.Build.0 = Release without static runtime|arm
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release without static runtime|arm64.ActiveCfg = Release without static runtime|arm64
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release without static runtime|arm64.Build.0 = Release without static runtime|arm64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release without static runtime|x64.ActiveCfg = Release without static runtime|x64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release without static runtime|x64.Build.0 = Release without static runtime|x64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release without static runtime|x86.ActiveCfg = Release without static runtime|Win32
@@ -255,10 +305,10 @@ Global
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release|x64.Build.0 = Release|x64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release|x86.ActiveCfg = Release|Win32
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Release|x86.Build.0 = Release|Win32
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Training|arm.ActiveCfg = Training|x64
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Training|arm.Build.0 = Training|x64
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Training|arm64.ActiveCfg = Training|x64
-		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Training|arm64.Build.0 = Training|x64
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Training|arm.ActiveCfg = Training|arm
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Training|arm.Build.0 = Training|arm
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Training|arm64.ActiveCfg = Training|arm64
+		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Training|arm64.Build.0 = Training|arm64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Training|x64.ActiveCfg = Training|x64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Training|x64.Build.0 = Training|x64
 		{E4030474-AFC9-4CC6-BEB6-D846F631502B}.Training|x86.ActiveCfg = Training|Win32
