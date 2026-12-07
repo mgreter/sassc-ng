@@ -249,7 +249,8 @@
       <!-- Optimize loops to use parallelization if possible -->
       <EnableParallelCodeGeneration Condition="'$(EnableASAN)'!='true'">true</EnableParallelCodeGeneration>
       <!-- Use multiple CPUs to compile the source files -->
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <MultiProcessorCompilation Condition="'$(UseCompilerCache)' != 'true'">true</MultiProcessorCompilation>
+      <DebugInformationFormat Condition="'$(UseCompilerCache)' == 'true'">OldStyle</DebugInformationFormat>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>

@@ -20,6 +20,12 @@ configurations.
 Ordinary Release is not profile-guided. `pgo-benchmark.ps1` provides an opt-in
 benchmark-trained PGO build in a separate output directory.
 
+Windows GitHub CI opts into ccache for the v143 Release x64 build (256 MB
+per-cache limit). MSBuild compiles individual sources in parallel and embeds
+debug information in objects (`/Z7`), retaining the linker PDB. Ordinary builds
+are unchanged. GitHub cache snapshots are repository-scoped; the limit is not
+an aggregate quota across snapshots.
+
 See the [Windows build instructions](../docs/building/windows-instructions.md)
 for configuration, runtime, and PGO details, and the LibSass
 [MSVC package staging guide](https://github.com/mgreter/libsass-ng/blob/libsass-ng-dez-26/docs/build.md#staging-an-msvc-package)
