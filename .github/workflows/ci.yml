@@ -50,7 +50,7 @@ jobs:
       - name: Build and test SassC
         working-directory: libsass
         run: |
-          gmake -j32 -l2 sassc LDLIBS=-lm
+          gmake -j32 -l2 sassc
           python3 sassc/tests/test_stdout.py sassc/bin/sassc
 
   windows:

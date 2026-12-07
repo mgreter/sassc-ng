@@ -141,7 +141,11 @@ endif
 LDLIBS = -lm
 
 ifneq ($(BUILD),shared)
+ifeq ($(UNAME),Darwin)
+	LDLIBS += -lc++
+else
 	LDLIBS += -lstdc++
+endif
 endif
 
 # link statically into lib
