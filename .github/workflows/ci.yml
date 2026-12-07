@@ -4,6 +4,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '7 4 * * 1'
 
 permissions:
   contents: read
@@ -27,6 +29,28 @@ jobs:
         working-directory: libsass
         run: |
           make -j32 -l2 sassc
+          python3 sassc/tests/test_stdout.py sassc/bin/sassc
+
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: mgreter/libsass-ng
+          ref: libsass-ng-dez-26
+          path: libsass
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          path: libsass/sassc
+          persist-credentials: false
+      - name: Install GNU Make if needed
+        run: command -v gmake || brew install make
+      - name: Build and test SassC
+        working-directory: libsass
+        run: |
+          gmake -j32 -l2 sassc LDLIBS=-lm
           python3 sassc/tests/test_stdout.py sassc/bin/sassc
 
   windows:
