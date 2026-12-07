@@ -1,10 +1,11 @@
 # SassC NG
 
+[![GitHub CI](https://github.com/mgreter/sassc-ng/actions/workflows/ci.yml/badge.svg?branch=libsass-ng-dez-26)](https://github.com/mgreter/sassc-ng/actions/workflows/ci.yml)
 [![Unix CI](https://app.travis-ci.com/mgreter/sassc-ng.svg?branch=libsass-ng-dez-26)](https://app.travis-ci.com/github/mgreter/sassc-ng)
 [![Windows CI](https://ci.appveyor.com/api/projects/status/github/mgreter/sassc-ng?branch=libsass-ng-dez-26&svg=true)](https://ci.appveyor.com/project/mgreter/sassc-ng/branch/libsass-ng-dez-26)
 
-The inherited CI configurations reference upstream sources and may report an
-unknown status until CI for this fork is configured.
+The inherited Travis and AppVeyor configurations reference upstream sources
+and may report an unknown status until those services are configured.
 
 SassC NG is the command-line frontend for [LibSass NG](https://github.com/mgreter/libsass-ng),
 an independent C++ Sass compiler fork that aims to support current

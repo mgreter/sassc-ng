@@ -1,0 +1,56 @@
+name: SassC CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: mgreter/libsass-ng
+          ref: libsass-ng-dez-26
+          path: libsass
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          path: libsass/sassc
+          persist-credentials: false
+      - name: Build and test SassC
+        working-directory: libsass
+        run: |
+          make -j32 -l2 sassc
+          python3 sassc/tests/test_stdout.py sassc/bin/sassc
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: mgreter/libsass-ng
+          ref: libsass-ng-dez-26
+          path: libsass
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          path: libsass/sassc
+          persist-credentials: false
+      - name: Build and test SassC
+        working-directory: libsass
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.Component.MSBuild -property installationPath
+          if (-not $vs) { throw 'MSBuild installation not found.' }
+          $msbuild = Join-Path $vs 'MSBuild\Current\Bin\MSBuild.exe'
+          & $msbuild sassc\win\sassc.sln /t:Build /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:CL_MPCount=2 /p:PreferredToolArchitecture=x64 /m:1 /v:minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python sassc\tests\test_stdout.py sassc\bin\sassc.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
