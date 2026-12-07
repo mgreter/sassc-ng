@@ -12,7 +12,17 @@ permissions:
 
 jobs:
   linux:
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x64
+            cache: linux-gcc-sassc
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            cache: linux-arm64-gcc-sassc
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     env:
       CC: ccache gcc
@@ -32,16 +42,34 @@ jobs:
           persist-credentials: false
       - uses: hendrikmuhs/ccache-action@c8eb9d11a6190c4bad1cf7dbe822b648672895ae # v1.2.27
         with:
-          key: linux-gcc-sassc
+          key: ${{ matrix.cache }}
           max-size: 256M
       - name: Build and test SassC
         working-directory: libsass
         run: |
           make -j32 -l2 sassc
           python3 sassc/tests/test_stdout.py sassc/bin/sassc
+      - name: Archive tested executable
+        run: tar -czf sassc-linux-${{ matrix.arch }}.tar.gz -C libsass/sassc/bin sassc
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: sassc-linux-${{ matrix.arch }}
+          path: sassc-linux-${{ matrix.arch }}.tar.gz
+          if-no-files-found: error
+          retention-days: 7
 
   macos:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+            cache: macos-clang-sassc
+          - runner: macos-15-intel
+            arch: x64
+            cache: macos-x64-clang-sassc
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     env:
       CC: ccache clang
@@ -63,13 +91,63 @@ jobs:
         run: command -v gmake || brew install make
       - uses: hendrikmuhs/ccache-action@c8eb9d11a6190c4bad1cf7dbe822b648672895ae # v1.2.27
         with:
-          key: macos-clang-sassc
+          key: ${{ matrix.cache }}
           max-size: 256M
       - name: Build and test SassC
         working-directory: libsass
         run: |
           gmake -j32 -l3 sassc
           python3 sassc/tests/test_stdout.py sassc/bin/sassc
+      - name: Archive tested executable
+        run: tar -czf sassc-macos-${{ matrix.arch }}.tar.gz -C libsass/sassc/bin sassc
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: sassc-macos-${{ matrix.arch }}
+          path: sassc-macos-${{ matrix.arch }}.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  windows-arm64:
+    runs-on: windows-11-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: mgreter/libsass-ng
+          ref: libsass-ng-dez-26
+          path: libsass
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          path: libsass/sassc
+          persist-credentials: false
+      - name: Build and test native ARM64 SassC
+        working-directory: libsass
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -version '[18.0,19.0)' -requires Microsoft.VisualStudio.Component.VC.Tools.ARM64 -property installationPath
+          if (-not $vs) { throw 'Visual Studio 2026 ARM64 C++ tools not found.' }
+          $msbuild = Join-Path $vs 'MSBuild\Current\Bin\MSBuild.exe'
+          & $msbuild sassc\win\sassc.sln /t:Build /p:Configuration=Release /p:Platform=arm64 /p:PlatformToolset=v145 /p:CL_MPCount=2 /m:1 /v:minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = 'sassc\bin\sassc.exe'
+          $bytes = [System.IO.File]::ReadAllBytes((Resolve-Path $exe))
+          $offset = [BitConverter]::ToInt32($bytes, 0x3c)
+          if ([BitConverter]::ToUInt32($bytes, $offset) -ne 0x4550 -or [BitConverter]::ToUInt16($bytes, $offset + 4) -ne 0xaa64) { throw 'SassC is not an ARM64 PE executable.' }
+          python sassc\tests\test_stdout.py $exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: sassc-windows-arm64
+          path: libsass/sassc/bin/sassc.exe
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: sassc-windows-arm64-symbols
+          path: libsass/sassc/bin/sassc.pdb
+          if-no-files-found: error
+          retention-days: 7
 
   windows:
     runs-on: windows-2022
@@ -116,3 +194,15 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python sassc\tests\test_stdout.py sassc\bin\sassc.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: sassc-windows-x64
+          path: libsass/sassc/bin/sassc.exe
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: sassc-windows-x64-symbols
+          path: libsass/sassc/bin/sassc.pdb
+          if-no-files-found: error
+          retention-days: 7
