@@ -1,60 +1,49 @@
-SassC
-=======
+# SassC NG
 
-[![Unix CI](https://secure.travis-ci.org/sass/sassc.svg?branch=master)](http://travis-ci.org/sass/sassc)
-[![Windows CI](https://ci.appveyor.com/api/projects/status/github/sass/sassc?svg=true)](https://ci.appveyor.com/project/sass/sassc/branch/master)
+SassC NG is the command-line frontend for [LibSass NG](https://github.com/mgreter/libsass-ng),
+an independent C++ Sass compiler fork that aims to support current
+[Dart Sass](https://sass-lang.com/dart-sass), the canonical Sass implementation.
+Compatibility is a work in progress; this project does not claim complete
+Dart Sass equivalence.
 
-by Aaron Leung ([@akhleung]), Hampton Catlin ([@hcatlin]), Marcel Greter ([@mgreter]) and Michael Mifsud ([@xzyfer])
+This repository is a fork of the original [SassC](https://github.com/sass/sassc).
+The original Sass project's [LibSass deprecation announcement](https://sass-lang.com/blog/libsass-is-deprecated)
+applies to upstream, not the development plans of this fork. Marcel Greter
+([@mgreter]) is the sole current developer of these forks. He formerly served
+as a main maintainer of LibSass and SassC, but is no longer affiliated with the
+original Sass project.
 
-http://github.com/sass/sassc
+## Building and using SassC
 
-**Warning:** [LibSass and SassC are deprecated](https://sass-lang.com/blog/libsass-is-deprecated).
-While it will continue to receive maintenance releases indefinitely, there are no
-plans to add additional features or compatibility with any new CSS or Sass features.
-Projects that still use it should move onto
-[Dart Sass](https://sass-lang.com/dart-sass).
+SassC uses LibSass to compile stylesheets. The repositories remain separate so
+SassC also exercises LibSass as a downstream consumer. On Windows, the
+development solution builds and links the LibSass project; the installed
+solution links a staged static or shared library without the LibSass source
+tree. Other build workflows are described in the platform guides below.
 
-About SassC
------------
+```text
+sassc [options] input.scss [output.css]
+sassc --help
+```
 
-SassC is a wrapper around libsass (http://github.com/sass/libsass)
-used to generate a useful command-line application that can be installed
-and packaged for several operating systems.
+- [Building on Unix](docs/building/unix-instructions.md)
+- [Building on Windows](docs/building/windows-instructions.md)
+- [Windows solution overview](win/README.md)
+- [Testing on Unix](docs/testing/unix-instructions.md)
+- [Testing on Windows](docs/testing/windows-instructions.md)
+- [LibSass documentation](https://github.com/mgreter/libsass-ng/tree/libsass-ng-dez-26/docs)
 
-SassC currently statically links the libsass library, but might one
-day using dynamic linking if libsass supports that in the future.
+## History and credits
 
-About Sass
-----------
+The original SassC was developed by [Aaron Leung](https://github.com/akhleung),
+[Hampton Catlin](https://github.com/hcatlin), Marcel Greter,
+[Michael Mifsud](https://github.com/xzyfer), and other contributors. Initial
+development by Aaron Leung and Hampton Catlin was supported by
+[Moovweb](https://www.moovweb.com). See [sass-lang.com](https://sass-lang.com)
+for more about the Sass language.
 
-Sass is a CSS pre-processor language to add on exciting, new,
-awesome features to CSS. Sass was the first language of its kind
-and by far the most mature and up to date codebase.
+## License
 
-Sass was originally conceived of by the co-creator of this library,
-Hampton Catlin ([@hcatlin]). Most of the language has been the result of years
-of work by Natalie Weizenbaum ([@nex3]) and Chris Eppstein ([@chriseppstein]).
+[MIT](LICENSE).
 
-For more information about Sass itself, please visit https://sass-lang.com
-
-Initial development of SassC by Aaron Leung and Hampton Catlin was supported by [Moovweb](http://www.moovweb.com).
-
-Documentation
--------------
-
-* [Building on Unix](docs/building/unix-instructions.md)
-* [Building on Windows](docs/building/windows-instructions.md)
-* [Testing on Unix](docs/testing/unix-instructions.md)
-* [Testing on Windows](docs/testing/windows-instructions.md)
-
-Licensing
----------
-
-Our MIT license is designed to be as simple, and liberal as possible.
-
-[@hcatlin]: https://github.com/hcatlin
-[@akhleung]: https://github.com/akhleung
-[@chriseppstein]: https://github.com/chriseppstein
-[@nex3]: https://github.com/nex3
 [@mgreter]: https://github.com/mgreter
-[@xzyfer]: https://github.com/xzyfer

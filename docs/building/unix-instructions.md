@@ -1,5 +1,10 @@
 # Building On Unix
 
+> **Historical upstream instructions:** The examples below refer to the original
+> `sass/libsass` and `sass/sassc` repositories and older releases, not these NG
+> forks. For the current LibSass fork and its build options, see the
+> [LibSass NG build guide](https://github.com/mgreter/libsass-ng/blob/libsass-ng-dez-26/docs/build.md).
+
 To build SassC, you must either have a local copy of the LibSass sources or
 LibSass must already be installed in your system as a (shared) library with
 development headers available (See [LibSass build instruction][1] for further
