@@ -11,6 +11,15 @@ not signed or packaged releases. Unix artifacts are tar archives to preserve
 executable permissions. Weekly schedules run only after the workflow is present
 on the default branch.
 
+The Linux x64 CMake/Ninja check uses ccache compiler launchers with GCC and
+reports its own hit/miss statistics, separately from GNU Make. The Windows x64
+Release CMake checks use the existing MSVC cache wrapper and report shared and
+static CRT build statistics separately; Debug CMake builds are not cached by
+this workflow. Each job's build systems share its 256 MB cache, so capacity and
+differing compiler flags can limit reuse. Hits may come from earlier steps in
+the same job, not just previous runs. GitHub caches are repository-scoped and
+cannot be shared with LibSass CI.
+
 SassC NG is the command-line frontend for [LibSass NG](https://github.com/mgreter/libsass-ng),
 an independent C++ Sass compiler fork that aims to support current
 [Dart Sass](https://sass-lang.com/dart-sass), the canonical Sass implementation.

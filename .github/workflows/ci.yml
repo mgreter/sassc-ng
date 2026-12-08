@@ -47,6 +47,8 @@ jobs:
       - name: Build and test SassC
         working-directory: libsass
         run: |
+          ccache --zero-stats
+          trap 'echo "ccache statistics: GNU Make SassC"; ccache --show-stats' EXIT
           make -j32 -l2 sassc
           python3 sassc/tests/test_stdout.py sassc/bin/sassc
       - name: Test CMake Ninja and installed static package
@@ -55,11 +57,13 @@ jobs:
           CC: gcc
           CXX: g++
         run: |
-          cmake -S libsass/sassc -B "$RUNNER_TEMP/sassc-cmake" -G Ninja -DSASSC_LIBSASS_SOURCE_DIR="$GITHUB_WORKSPACE/libsass" -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release
+          ccache --zero-stats
+          trap 'echo "ccache statistics: CMake Ninja source and installed consumer"; ccache --show-stats' EXIT
+          cmake -S libsass/sassc -B "$RUNNER_TEMP/sassc-cmake" -G Ninja -DSASSC_LIBSASS_SOURCE_DIR="$GITHUB_WORKSPACE/libsass" -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           cmake --build "$RUNNER_TEMP/sassc-cmake" --parallel 2
           ctest --test-dir "$RUNNER_TEMP/sassc-cmake" --output-on-failure
           cmake --install "$RUNNER_TEMP/sassc-cmake" --prefix "$RUNNER_TEMP/libsass-cmake-install"
-          cmake -S libsass/sassc -B "$RUNNER_TEMP/sassc-installed" -G Ninja -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/libsass-cmake-install" -DCMAKE_BUILD_TYPE=Release
+          cmake -S libsass/sassc -B "$RUNNER_TEMP/sassc-installed" -G Ninja -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/libsass-cmake-install" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           cmake --build "$RUNNER_TEMP/sassc-installed" --parallel 2
           ctest --test-dir "$RUNNER_TEMP/sassc-installed" --output-on-failure
       - name: Archive tested executable
@@ -210,44 +214,58 @@ jobs:
       - name: Test CMake Visual Studio and installed shared package
         shell: pwsh
         run: |
-          $build = Join-Path $env:RUNNER_TEMP 'sassc-cmake'
-          $prefix = Join-Path $env:RUNNER_TEMP 'libsass-cmake-install'
-          $consumer = Join-Path $env:RUNNER_TEMP 'sassc-cmake-consumer'
-          cmake -S libsass\sassc -B $build -G 'Visual Studio 17 2022' -A x64 "-DSASSC_LIBSASS_SOURCE_DIR=$env:GITHUB_WORKSPACE\libsass" -DBUILD_SHARED_LIBS=ON
+          ccache --zero-stats
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake --build $build --config Release --parallel 2
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ctest --test-dir $build -C Release --output-on-failure
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake --install $build --config Release --prefix $prefix
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake -S libsass\sassc -B $consumer -G 'Visual Studio 17 2022' -A x64 "-DCMAKE_PREFIX_PATH=$prefix"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake --build $consumer --config Release --parallel 2
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ctest --test-dir $consumer -C Release --output-on-failure
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Test CMake static MSVC runtime consumers
-        shell: pwsh
-        run: |
-          foreach ($crt in @('MultiThreaded', 'MultiThreadedDLL')) {
-            $build = Join-Path $env:RUNNER_TEMP "sassc-cmake-$crt"
-            $prefix = Join-Path $env:RUNNER_TEMP "libsass-cmake-install-$crt"
-            $consumer = Join-Path $env:RUNNER_TEMP "sassc-cmake-consumer-$crt"
-            cmake -S libsass\sassc -B $build -G 'Visual Studio 17 2022' -A x64 "-DSASSC_LIBSASS_SOURCE_DIR=$env:GITHUB_WORKSPACE\libsass" -DBUILD_SHARED_LIBS=OFF "-DCMAKE_MSVC_RUNTIME_LIBRARY=$crt"
+          try {
+            $build = Join-Path $env:RUNNER_TEMP 'sassc-cmake'
+            $prefix = Join-Path $env:RUNNER_TEMP 'libsass-cmake-install'
+            $consumer = Join-Path $env:RUNNER_TEMP 'sassc-cmake-consumer'
+            cmake -S libsass\sassc -B $build -G 'Visual Studio 17 2022' -A x64 "-DSASSC_LIBSASS_SOURCE_DIR=$env:GITHUB_WORKSPACE\libsass" -DBUILD_SHARED_LIBS=ON
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            cmake --build $build --config Release --parallel 2
+            cmake --build $build --config Release --parallel 2 -- "/p:VCToolsVersion=$env:MSVC_CACHE_VERSION" /p:UseMultiToolTask=true "/p:CLToolPath=$env:MSVC_CACHE_WRAPPER\" /p:CLToolExe=cl.exe
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             ctest --test-dir $build -C Release --output-on-failure
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             cmake --install $build --config Release --prefix $prefix
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            cmake -S libsass\sassc -B $consumer -G 'Visual Studio 17 2022' -A x64 "-DCMAKE_PREFIX_PATH=$prefix" "-DCMAKE_MSVC_RUNTIME_LIBRARY=$crt"
+            cmake -S libsass\sassc -B $consumer -G 'Visual Studio 17 2022' -A x64 "-DCMAKE_PREFIX_PATH=$prefix"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            cmake --build $consumer --config Release --parallel 2
+            cmake --build $consumer --config Release --parallel 2 -- "/p:VCToolsVersion=$env:MSVC_CACHE_VERSION" /p:UseMultiToolTask=true "/p:CLToolPath=$env:MSVC_CACHE_WRAPPER\" /p:CLToolExe=cl.exe
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             ctest --test-dir $consumer -C Release --output-on-failure
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            Write-Host "ccache statistics: CMake Visual Studio shared"
+            ccache --show-stats
+          }
+      - name: Test CMake static MSVC runtime consumers
+        shell: pwsh
+        run: |
+          ccache --zero-stats
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          try {
+            foreach ($crt in @('MultiThreaded', 'MultiThreadedDLL')) {
+              $build = Join-Path $env:RUNNER_TEMP "sassc-cmake-$crt"
+              $prefix = Join-Path $env:RUNNER_TEMP "libsass-cmake-install-$crt"
+              $consumer = Join-Path $env:RUNNER_TEMP "sassc-cmake-consumer-$crt"
+              cmake -S libsass\sassc -B $build -G 'Visual Studio 17 2022' -A x64 "-DSASSC_LIBSASS_SOURCE_DIR=$env:GITHUB_WORKSPACE\libsass" -DBUILD_SHARED_LIBS=OFF "-DCMAKE_MSVC_RUNTIME_LIBRARY=$crt"
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              cmake --build $build --config Release --parallel 2 -- "/p:VCToolsVersion=$env:MSVC_CACHE_VERSION" /p:UseMultiToolTask=true "/p:CLToolPath=$env:MSVC_CACHE_WRAPPER\" /p:CLToolExe=cl.exe
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              ctest --test-dir $build -C Release --output-on-failure
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              cmake --install $build --config Release --prefix $prefix
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              cmake -S libsass\sassc -B $consumer -G 'Visual Studio 17 2022' -A x64 "-DCMAKE_PREFIX_PATH=$prefix" "-DCMAKE_MSVC_RUNTIME_LIBRARY=$crt"
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              cmake --build $consumer --config Release --parallel 2 -- "/p:VCToolsVersion=$env:MSVC_CACHE_VERSION" /p:UseMultiToolTask=true "/p:CLToolPath=$env:MSVC_CACHE_WRAPPER\" /p:CLToolExe=cl.exe
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              ctest --test-dir $consumer -C Release --output-on-failure
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
+          } finally {
+            Write-Host "ccache statistics: CMake Visual Studio static CRT variants"
+            ccache --show-stats
           }
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
