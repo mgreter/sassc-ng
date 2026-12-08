@@ -66,9 +66,43 @@ else
   LIBS="-lshell32 $LIBS"
 fi
 
+# Query private dependencies as well: the selected installation may contain
+# only a static archive. Do not accidentally use metadata from another prefix.
+AC_ARG_VAR([PKG_CONFIG], [path to pkg-config (set to false to disable)])
+AS_IF([test -z "$PKG_CONFIG"], [AC_PATH_TOOL([PKG_CONFIG], [pkg-config], [false])])
+sassc_pc=libsass
+AS_IF([test -n "$with_libsass_lib"], [sassc_pc="$with_libsass_lib/pkgconfig/libsass.pc"])
+AS_IF([test -n "$with_libsass"], [sassc_pc="$with_libsass/lib/pkgconfig/libsass.pc"])
+AS_IF([$PKG_CONFIG --exists "$sassc_pc"], [
+  sassc_deps=`$PKG_CONFIG --static --libs "$sassc_pc"` || AC_MSG_ERROR([unable to query libsass dependencies])
+  sassc_cflags=`$PKG_CONFIG --cflags "$sassc_pc"` || AC_MSG_ERROR([unable to query libsass compiler flags])
+  CPPFLAGS="$CPPFLAGS $sassc_cflags"
+  LIBS="$sassc_deps $LIBS"
+])
+
 # SassC uses the current umbrella header and links with the C++ driver.
 AC_CHECK_LIB([sass],[libsass_version],, [AC_MSG_ERROR([unable to find libsass library (use --with-libsass?)])])
 AC_CHECK_HEADERS([sass.h],, [AC_MSG_ERROR([unable to find libsass headers (use --with-libsass?)])])
+
+# Checking libsass_version alone doesn't pull the compiler (and its thread
+# dependencies) from a static archive. Probe a real compile, without running it.
+AC_MSG_CHECKING([whether the LibSass compiler links])
+sassc_save_LIBS=$LIBS
+sassc_linked=no
+for sassc_threads in none -pthread -lpthread; do
+  LIBS=$sassc_save_LIBS
+  AS_IF([test "x$sassc_threads" != xnone], [LIBS="$LIBS $sassc_threads"])
+  AC_LINK_IFELSE([AC_LANG_PROGRAM([[#include <sass.h>]], [[
+    struct SassCompiler* compiler = sass_make_compiler();
+    int status = sass_compiler_execute(compiler);
+    sass_delete_compiler(compiler);
+    return status;
+  ]])], [sassc_linked=yes; break])
+done
+AC_MSG_RESULT([$sassc_linked])
+AS_IF([test "x$sassc_linked" != xyes], [
+  AC_MSG_ERROR([unable to link a LibSass compiler; install pkg-config and libsass.pc or supply static dependencies in LIBS])
+])
 
 AC_ARG_ENABLE([coverage],
   [AS_HELP_STRING([--enable-coverage],
