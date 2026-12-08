@@ -3,11 +3,13 @@
 [![GitHub CI](https://github.com/mgreter/sassc-ng/actions/workflows/ci.yml/badge.svg?branch=libsass-ng-dez-26)](https://github.com/mgreter/sassc-ng/actions/workflows/ci.yml)
 
 GitHub Actions tests SassC against LibSass NG's `libsass-ng-dez-26` branch on
-Linux, macOS and Windows, with x64 and ARM64 builds. Successful jobs upload the
-tested SassC executables for seven days; Windows linker symbols are separate
-artifacts. These are CI builds, not signed or packaged releases. Unix artifacts
-are tar archives to preserve executable permissions. Weekly schedules run only
-after the workflow is present on the default branch.
+Linux, macOS and Windows, with x64 and ARM64 builds. The Linux x64 and Windows
+x64 jobs also exercise CMake package consumers; Windows tests shared and static
+`/MT` and `/MD` builds. Successful jobs upload the tested SassC executables for
+seven days; Windows linker symbols are separate artifacts. These are CI builds,
+not signed or packaged releases. Unix artifacts are tar archives to preserve
+executable permissions. Weekly schedules run only after the workflow is present
+on the default branch.
 
 SassC NG is the command-line frontend for [LibSass NG](https://github.com/mgreter/libsass-ng),
 an independent C++ Sass compiler fork that aims to support current

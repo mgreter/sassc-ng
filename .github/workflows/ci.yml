@@ -227,6 +227,28 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ctest --test-dir $consumer -C Release --output-on-failure
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test CMake static MSVC runtime consumers
+        shell: pwsh
+        run: |
+          foreach ($crt in @('MultiThreaded', 'MultiThreadedDLL')) {
+            $build = Join-Path $env:RUNNER_TEMP "sassc-cmake-$crt"
+            $prefix = Join-Path $env:RUNNER_TEMP "libsass-cmake-install-$crt"
+            $consumer = Join-Path $env:RUNNER_TEMP "sassc-cmake-consumer-$crt"
+            cmake -S libsass\sassc -B $build -G 'Visual Studio 17 2022' -A x64 "-DSASSC_LIBSASS_SOURCE_DIR=$env:GITHUB_WORKSPACE\libsass" -DBUILD_SHARED_LIBS=OFF "-DCMAKE_MSVC_RUNTIME_LIBRARY=$crt"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            cmake --build $build --config Release --parallel 2
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            ctest --test-dir $build -C Release --output-on-failure
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            cmake --install $build --config Release --prefix $prefix
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            cmake -S libsass\sassc -B $consumer -G 'Visual Studio 17 2022' -A x64 "-DCMAKE_PREFIX_PATH=$prefix" "-DCMAKE_MSVC_RUNTIME_LIBRARY=$crt"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            cmake --build $consumer --config Release --parallel 2
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            ctest --test-dir $consumer -C Release --output-on-failure
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: sassc-windows-x64

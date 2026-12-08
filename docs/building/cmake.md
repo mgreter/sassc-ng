@@ -44,10 +44,16 @@ ctest --test-dir build/installed --output-on-failure
 cmake --install build/installed --prefix /absolute/sassc/prefix
 ```
 
-The installed library's static/shared choice is fixed by that package. Ensure a
+The installed library's static/shared choice is fixed by that package. This
+SassC install does not copy the installed LibSass library or its DLL. Ensure a
 shared library is discoverable by the runtime loader, especially if SassC and
-LibSass are installed to different prefixes. Match MSVC runtime settings when
-linking an installed static library.
+LibSass are installed to different prefixes.
+
+For an MSVC static library, configure SassC with the same
+`CMAKE_MSVC_RUNTIME_LIBRARY` as the library: for example, `MultiThreaded` for
+Release `/MT`, or `MultiThreadedDLL` for `/MD`. For Debug, use the matching
+`MultiThreadedDebug` or `MultiThreadedDebugDLL`. The installed CMake target
+does not record the static library's runtime choice.
 
 ## Visual Studio generator
 
