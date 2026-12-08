@@ -49,6 +49,19 @@ jobs:
         run: |
           make -j32 -l2 sassc
           python3 sassc/tests/test_stdout.py sassc/bin/sassc
+      - name: Test CMake Ninja and installed static package
+        if: matrix.arch == 'x64'
+        env:
+          CC: gcc
+          CXX: g++
+        run: |
+          cmake -S libsass/sassc -B "$RUNNER_TEMP/sassc-cmake" -G Ninja -DSASSC_LIBSASS_SOURCE_DIR="$GITHUB_WORKSPACE/libsass" -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$RUNNER_TEMP/sassc-cmake" --parallel 2
+          ctest --test-dir "$RUNNER_TEMP/sassc-cmake" --output-on-failure
+          cmake --install "$RUNNER_TEMP/sassc-cmake" --prefix "$RUNNER_TEMP/libsass-cmake-install"
+          cmake -S libsass/sassc -B "$RUNNER_TEMP/sassc-installed" -G Ninja -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/libsass-cmake-install" -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$RUNNER_TEMP/sassc-installed" --parallel 2
+          ctest --test-dir "$RUNNER_TEMP/sassc-installed" --output-on-failure
       - name: Archive tested executable
         run: tar -czf sassc-linux-${{ matrix.arch }}.tar.gz -C libsass/sassc/bin sassc
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
@@ -193,6 +206,26 @@ jobs:
           & $env:MSVC_CACHE_MSBUILD sassc\win\sassc.sln /t:Build /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 "/p:VCToolsVersion=$env:MSVC_CACHE_VERSION" /p:UseCompilerCache=true /p:UseMultiToolTask=true "/p:CLToolPath=$env:MSVC_CACHE_WRAPPER\" /p:CLToolExe=cl.exe /p:CL_MPCount=2 /p:PreferredToolArchitecture=x64 /m:1 /v:minimal
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python sassc\tests\test_stdout.py sassc\bin\sassc.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test CMake Visual Studio and installed shared package
+        shell: pwsh
+        run: |
+          $build = Join-Path $env:RUNNER_TEMP 'sassc-cmake'
+          $prefix = Join-Path $env:RUNNER_TEMP 'libsass-cmake-install'
+          $consumer = Join-Path $env:RUNNER_TEMP 'sassc-cmake-consumer'
+          cmake -S libsass\sassc -B $build -G 'Visual Studio 17 2022' -A x64 "-DSASSC_LIBSASS_SOURCE_DIR=$env:GITHUB_WORKSPACE\libsass" -DBUILD_SHARED_LIBS=ON
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build $build --config Release --parallel 2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir $build -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --install $build --config Release --prefix $prefix
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake -S libsass\sassc -B $consumer -G 'Visual Studio 17 2022' -A x64 "-DCMAKE_PREFIX_PATH=$prefix"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build $consumer --config Release --parallel 2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir $consumer -C Release --output-on-failure
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:

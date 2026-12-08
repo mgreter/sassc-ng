@@ -30,6 +30,25 @@ development solution builds and links the LibSass project; the installed
 solution links a staged static or shared library without the LibSass source
 tree. Other build workflows are described in the platform guides below.
 
+CMake is an additional build option; it does not replace the Make, Autotools,
+or Visual Studio builds. With an adjacent LibSass source checkout, for example:
+
+```sh
+cmake -S . -B build -G Ninja -DSASSC_LIBSASS_SOURCE_DIR=..
+cmake --build build
+ctest --test-dir build --output-on-failure
+cmake --install build --prefix /path/to/install
+```
+
+Alternatively, omit `SASSC_LIBSASS_SOURCE_DIR` and set `CMAKE_PREFIX_PATH` to
+an installed LibSass CMake package. Use `BUILD_SHARED_LIBS=ON` for a shared
+library when building from source. Shared-library consumers must also make the
+library available to the system runtime loader (for example via `PATH` on
+Windows). Python 3 is required for the CTest stdout tests when `BUILD_TESTING`
+is enabled; set `BUILD_TESTING=OFF` to build without those tests. A Visual Studio
+generator can be used instead of Ninja; pass `--config Release` to build and
+install, and `-C Release` to CTest, for multi-configuration generators.
+
 ```text
 sassc [options] input.scss [output.css]
 sassc --help
