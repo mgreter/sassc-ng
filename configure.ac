@@ -40,10 +40,10 @@ AC_ARG_WITH([libsass-include],
   [CPPFLAGS="$CPPFLAGS -I$withval"])
 
 # Checks for programs.
+AC_USE_SYSTEM_EXTENSIONS
 AC_PROG_CC
 AC_PROG_CXX
 AC_LANG([C++])
-AC_GNU_SOURCE
 # Check fails on Travis, but it works fine
 # AX_CXX_COMPILE_STDCXX_11([ext],[optional])
 AC_CHECK_TOOL([AR], [ar], [false])
@@ -51,7 +51,6 @@ AC_CHECK_TOOL([DLLTOOL], [dlltool], [false])
 AC_CHECK_TOOL([DLLWRAP], [dllwrap], [false])
 AC_CHECK_TOOL([WINDRES], [windres], [false])
 m4_ifdef([AM_PROG_AR], [AM_PROG_AR])
-AM_PROG_AR([])
 LT_INIT([dlopen])
 
 AS_CASE([$host], [*-*-mingw*], [is_mingw32=yes], [is_mingw32=no])
@@ -63,17 +62,13 @@ if test "x$is_mingw32" != "xyes"; then
   AC_SEARCH_LIBS([dlopen], [dl dld], [], [
     AC_MSG_ERROR([unable to find the dlopen() function])
   ])
+else
+  LIBS="-lshell32 $LIBS"
 fi
 
-# check the main assets needed to link to libsass (headers and library)
+# SassC uses the current umbrella header and links with the C++ driver.
 AC_CHECK_LIB([sass],[libsass_version],, [AC_MSG_ERROR([unable to find libsass library (use --with-libsass?)])])
 AC_CHECK_HEADERS([sass.h],, [AC_MSG_ERROR([unable to find libsass headers (use --with-libsass?)])])
-
-# also check for additional libsass headers (just in case)
-AC_CHECK_HEADERS([sass2scss.h],, [AC_MSG_ERROR([unable to find sass2scss.h])])
-AC_CHECK_HEADERS([sass/values.h],, [AC_MSG_ERROR([unable to find sass/values.h])])
-AC_CHECK_HEADERS([sass/functions.h],, [AC_MSG_ERROR([unable to find sass_functions.h])])
-AC_CHECK_HEADERS([sass/context.h],, [AC_MSG_ERROR([unable to find sass/context.h])])
 
 AC_ARG_ENABLE([coverage],
   [AS_HELP_STRING([--enable-coverage],

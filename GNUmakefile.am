@@ -8,24 +8,22 @@ if ENABLE_COVERAGE
 	AM_COVLDFLAGS += -lgcov
 endif
 
-AM_CPPFLAGS = -I$(top_srcdir)/include
+AM_CPPFLAGS = -I$(top_builddir) -I$(top_srcdir) -DSASSC_VERSION='"$(PACKAGE_VERSION)"'
 AM_CFLAGS   = $(AM_COPT)
-AM_CXXFLAGS = $(AM_COPT)
+AM_CXXFLAGS = $(AM_COPT) -std=c++11
 AM_LDFLAGS  = $(AM_COPT) $(AM_COVLDFLAGS)
-
-# only needed to support old source tree
-# we have moved the files to src folder
-AM_CPPFLAGS += -I$(top_srcdir)
 
 SOURCES = sassc.c
 if COMPILER_IS_MINGW32
-  SOURCES += res/libsass.rc
-  AM_CXXFLAGS += -std=gnu++0x
-  AM_LDFLAGS += -std=gnu++0x
-else
-  AM_CXXFLAGS += -std=c++0x
-  AM_LDFLAGS += -std=c++0x
+  sassc_LDADD = libsass-res.o
+  sassc_DEPENDENCIES = libsass-res.o
+
+libsass-res.o: $(srcdir)/res/libsass.rc $(srcdir)/res/libsass.ico
+	$(WINDRES) -I $(srcdir)/res -i $(srcdir)/res/libsass.rc -o $@
 endif
+
+CLEANFILES = libsass-res.o
+EXTRA_DIST = version.sh res/libsass.rc res/libsass.ico
 
 if ENABLE_COVERAGE
   AM_CFLAGS += -O0 --coverage

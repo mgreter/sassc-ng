@@ -94,98 +94,28 @@ make -C sassc-${SASSC_VERSION} -j4
 sassc-${SASSC_VERSION}/bin/sassc --version
 ```
 
-# Build via autoconfig (preferred for system installs)
+# Build via Autotools
 
-Please read [libsass autotools build instructions][2] first!  
-LibSass must be compiled first with corresponding settings!  
-Here we will compile and use LibSass as a shared library!  
-
-## Get the sources
+Install LibSass NG first using the [current LibSass build guide](https://github.com/mgreter/libsass-ng/blob/libsass-ng-dez-26/docs/build.md).
+Then generate the SassC build files and configure an out-of-tree build against
+that installation (Autoconf, Automake, Libtool, and C/C++ compilers are needed):
 
 ```bash
-# using git is preferred
-git clone https://github.com/sass/libsass.git
-git clone https://github.com/sass/sassc.git
-```
-
-## Prerequisites
-
-In order to run autotools you need a few tools installed on your system.
-
-```bash
-apt-get install autotools-dev autoconf libtool # Alpine
-yum install automake libtool # RedHat Linux
-emerge -a automake libtool # Gentoo Linux
-pkgin install automake libtool # SmartOS
-```
-
-## Compile LibSass
-
-### Create configure script
-
-```bash
-cd libsass
+cd /path/to/sassc
 autoreconf --force --install
-cd ..
+mkdir -p build/autotools
+cd build/autotools
+../../configure --with-libsass=/absolute/libsass/prefix --prefix=/absolute/sassc/prefix
+make -j32
+make -j32 install
 ```
 
-### Create custom makefiles
-
-```bash
-cd libsass
-./configure \
-  --disable-tests \
-  --enable-shared \
-  --prefix=/usr
-cd ..
-```
-
-### Build the library
-
-```bash
-make -C libsass -j4
-```
-
-### Install the library
-
-```bash
-make -C libsass install
-```
-
-## Compile SassC
-
-### Create configure script
-
-```bash
-cd sassc
-autoreconf --force --install
-cd ..
-```
-
-### Create custom makefiles
-
-```bash
-cd sassc
-./configure \
-  --prefix=/usr
-cd ..
-```
-
-### Build the binary
-
-```bash
-make -C sassc -j4
-```
-
-### Install the binary
-
-The binary will be installed to the location given as `prefix` to `configure`.  
-This is standard behavior for autotools and not `sassc` specific.
-
-```bash
-make -C sassc install
-sassc --version
-```
+`--with-libsass` expects `include` and `lib` under the prefix. For other
+layouts, pass the appropriate `CPPFLAGS` and `LDFLAGS` instead. SassC links
+using the C++ driver, so either a static or a shared LibSass install can be
+used. For a shared install in a nonstandard location, configure the platform
+loader to find the library during configuration and at runtime (for example
+via `LD_LIBRARY_PATH` on Linux).
 
 [1]: https://github.com/sass/libsass/blob/master/docs/build.md
 [2]: https://github.com/sass/libsass/blob/master/docs/build-with-autotools.md
