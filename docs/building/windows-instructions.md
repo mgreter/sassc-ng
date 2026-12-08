@@ -1,5 +1,8 @@
 # Building on Windows
 
+This guide describes the checked-in Visual Studio projects. For generated Visual
+Studio projects or Ninja builds, see the separate [CMake guide](cmake.md).
+
 Use Visual Studio 2026 with the C++ desktop workload and Windows SDK. The
 current x86 and x64 projects select the v145 toolset. Git is recommended for
 version information; if version discovery fails, the build emits a warning.

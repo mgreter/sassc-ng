@@ -1,36 +1,28 @@
 # Testing on Windows
 
-After building SassC, run the standard-stream regression tests from the
-SassC directory with Python 3:
+## SassC command-line tests
+
+After [building SassC](../building/windows-instructions.md), run the standard-stream
+regressions from the SassC directory with Python 3:
 
 ```cmd
 python tests\test_stdout.py bin\sassc.exe
 ```
 
-These verify that redirected CSS output matches an output file byte for byte,
-and that redirected stdin handles control-Z and UTF-16 BOMs like file input.
+The tests compare redirected CSS with output files and check stdin, UTF-8/UTF-16
+input, and malformed UTF-16 errors. For a CMake Visual Studio build, use
+`ctest --test-dir build\cmake-vs -C Release --output-on-failure`; see the
+[CMake guide](../building/cmake.md).
 
-The official libsass/sassc test suite is located at http://github.com/sass/sass-spec. It's a specialized project just to ensure that Sass works as expected. To run the libsass tests, Ruby should be installed in your system. Download https://www.ruby-lang.org/en/downloads/.
+## LibSass native and Sass spec tests
 
-After [building SassC](../building/windows-instructions.md), run the SassC specific tests this way:
-
-```cmd
-:: `ruby` should be available in PATH
-:: install a required ruby gem for testing:
-gem install minitest
-
-:: enter the libsass directory
-cd libsass
-
-:: clone sass-spec repo
-git clone https://github.com/sass/sass-spec
-
-:: run entire test suite
-ruby sass-spec/sass-spec.rb -c sassc/bin/sassc -s sass-spec/spec
-```
-
-If you want to skip the tests for known bugs:
+Initialize the LibSass-owned spec submodule from the LibSass checkout:
 
 ```cmd
-ruby sass-spec/sass-spec.rb -c sassc/bin/sassc -s --ignore-todo sass-spec/spec
+git submodule update --init sass-spec
 ```
+
+The Make-based native and spec runners need neither Ruby nor npm. The MSVC
+projects can build selected native tests and the spec runner, but do not build
+the full native suite inventory or its manifest. For commands, prerequisites,
+and limitations see the [LibSass testing guide](https://github.com/mgreter/libsass-ng/blob/libsass-ng-dez-26/docs/developing.md).

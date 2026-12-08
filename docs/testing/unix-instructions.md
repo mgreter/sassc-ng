@@ -1,23 +1,30 @@
 # Testing on Unix
 
-The official libsass/sassc test suite is located at http://github.com/sass/sass-spec. It's a specialized project just to ensure that Sass works as expected. First, go clone (and ensure its up-to-date) the sass-spec repo. THEN, you must setup an environment variable to point to the spec folder. Also, if you want to test against the latest libsass, you MUST define the location of a copy of the libsass repo.
+## SassC command-line tests
 
-For instance, this is in my profile.
+After [building SassC](../building/unix-instructions.md), run the standard-stream
+regressions from its checkout with Python 3:
 
-```bash
-export SASS_SPEC_PATH=/Users/you/dev/sass/sass-spec
-export SASS_SASSC_PATH=/Users/you/dev/sass/sassc
-export SASS_LIBSASS_PATH=/Users/you/dev/sass/libsass
+```sh
+python3 tests/test_stdout.py bin/sassc
 ```
 
-Then, run the SassC specific tests this way:
+They check redirected output against output files, stdin, UTF-8/UTF-16 input,
+and malformed UTF-16 errors. For a CMake build, use `ctest --test-dir build/cmake
+--output-on-failure` instead; see the [CMake guide](../building/cmake.md).
 
-```bash
-make test
+## LibSass native and Sass spec tests
+
+The LibSass-owned `sass-spec` submodule supplies the native spec runner's tests.
+From the LibSass root, initialize it and run both aggregates:
+
+```sh
+git submodule update --init sass-spec
+make -j32 test
 ```
 
-Or, if you want to run the whole SassSpec suite
-
-```bash
-make test_spec
-```
+`make -j32 test-native` runs the C/C++ suites and `make -j32 test-specs` runs
+Sass spec. The native runner requires neither Ruby nor npm. These targets are
+also delegated by SassC's Makefile; set `SASS_LIBSASS_PATH` if LibSass is not
+in the default parent directory. For selection, prerequisites and limitations,
+see the [LibSass testing guide](https://github.com/mgreter/libsass-ng/blob/libsass-ng-dez-26/docs/developing.md).

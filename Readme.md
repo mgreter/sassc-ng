@@ -40,20 +40,15 @@ ctest --test-dir build --output-on-failure
 cmake --install build --prefix /path/to/install
 ```
 
-Alternatively, omit `SASSC_LIBSASS_SOURCE_DIR` and set `CMAKE_PREFIX_PATH` to
-an installed LibSass CMake package. Use `BUILD_SHARED_LIBS=ON` for a shared
-library when building from source. Shared-library consumers must also make the
-library available to the system runtime loader (for example via `PATH` on
-Windows). Python 3 is required for the CTest stdout tests when `BUILD_TESTING`
-is enabled; set `BUILD_TESTING=OFF` to build without those tests. A Visual Studio
-generator can be used instead of Ninja; pass `--config Release` to build and
-install, and `-C Release` to CTest, for multi-configuration generators.
+For installed LibSass packages, shared libraries, Visual Studio generators, and
+test prerequisites, see the [CMake guide](docs/building/cmake.md).
 
 ```text
 sassc [options] input.scss [output.css]
 sassc --help
 ```
 
+- [Building with CMake](docs/building/cmake.md)
 - [Building on Unix](docs/building/unix-instructions.md)
 - [Building on Windows](docs/building/windows-instructions.md)
 - [Windows solution overview](win/README.md)
